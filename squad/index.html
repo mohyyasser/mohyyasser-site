@@ -204,6 +204,11 @@ footer a:hover{color:var(--bg)}
         <div class="info"><p>For brands that need to show up every week. We plan, produce and deliver a full month of posts.<small>Content calendar · Carousels · Reels · Delivered ready to post</small></p><span class="see">See the work</span></div>
         <div class="panel" id="monthly-work" hidden></div>
       </div>
+      <div class="row" id="branding">
+        <h3><button class="top" aria-expanded="false" aria-controls="branding-work"><span class="num">04</span><span class="name">Brand building</span><span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="info"><p>A brand built from A to Z: the name, the look, and the content that sells it.<small>Name &amp; logo · Visual identity · Product visuals · Social pages</small></p><span class="see">See the work</span></div>
+        <div class="panel" id="branding-work" hidden></div>
+      </div>
     </div>
   </div>
 </section>
@@ -258,7 +263,7 @@ footer a:hover{color:var(--bg)}
 
 <footer><div class="wrap"><span>© 2026 SQUAD Productions</span><span>Cairo, Egypt</span></div></footer>
 <dialog id="player" aria-label="Work"><div class="dtop"><b></b><button class="x" aria-label="Close">×</button></div><div class="stage"></div><a class="out" target="_blank" rel="noopener">Open original</a></dialog>
-<script src="work.js?v=2"></script>
+<script src="work.js?v=3"></script>
 <script>
 (()=>{
 const WORK=window.SQUAD_WORK||[],esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -267,6 +272,7 @@ function parse(w){
   const u=w.link||"";let m;
   if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1`,thumb:`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`,wide:!/shorts\//.test(u)};
   if(m=u.match(/instagram\.com\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]+)/))return{src:`https://www.instagram.com/${m[1]==="p"?"p":"reel"}/${m[2]}/embed/`};
+  if(m=u.match(/instagram\.com\/([\w.]+)\/?(?:\?|$)/))return{src:`https://www.instagram.com/${m[1]}/embed/`};
   if(m=u.match(/tiktok\.com\/.*\/video\/(\d+)/))return{src:`https://www.tiktok.com/player/v1/${m[1]}?autoplay=1`};
   if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return{src:`https://player.vimeo.com/video/${m[1]}?autoplay=1`,wide:true};
   if(m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/))return{src:`https://drive.google.com/file/d/${m[1]}/preview`};
