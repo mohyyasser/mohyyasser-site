@@ -126,6 +126,20 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 .box{border:1.5px solid var(--line);padding:16px 18px}
 .box b{display:block;font-size:52px;line-height:1;font-weight:700;letter-spacing:-.04em}
 .box span{font-size:14.5px}
+.btn.igb{border-color:var(--bg)}.btn.igb:hover{background:var(--bg);color:var(--ink)}
+/* booking */
+.books{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-width:1.5px 0 0 1.5px}
+.bk{display:flex;flex-direction:column;padding:28px 24px;border:1.5px solid var(--line);border-width:0 1.5px 1.5px 0;scroll-margin-top:84px}
+.bk h3{font-size:27px;line-height:1.1;font-weight:700;letter-spacing:-.03em}
+.bk>p{margin:10px 0 16px;color:#2a2826}
+.bk ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
+.bk li{border:1px solid #bdb6a8;padding:3px 10px;font-size:13.5px}
+.bk .go{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.bk .ex{font-size:14.5px;font-weight:600;border-bottom:1.5px solid var(--ink);padding:4px 0}
+.bk .ex:hover{color:var(--red);border-color:var(--red)}
+.bk:target{background:#fffaf0}
+#book{scroll-margin-top:64px}
+.contact .ctas{justify-content:center;margin-top:0}
 /* contact */
 .contact{background:var(--ink);color:var(--bg);text-align:center;padding:110px 0 120px}
 .contact .bl{font-size:clamp(90px,17vw,210px);line-height:1}
@@ -154,6 +168,7 @@ footer a:hover{color:var(--bg)}
   .mosaic.land{grid-template-columns:1fr 1fr}
   .mosaic.caps{margin:0}
   .about{grid-template-columns:1fr;gap:28px}
+  .books{grid-template-columns:1fr;margin:0 -8px}.bk{padding:24px 20px}
   .mosaic.land .card:first-child:nth-last-child(3){grid-column:1/-1}
   .mosaic .stat{font-size:13px;line-height:1.25;padding:26px 10px 9px}
   .mosaic .th .play{width:28px;height:28px;font-size:9px;right:8px;top:8px}
@@ -167,8 +182,8 @@ footer a:hover{color:var(--bg)}
   <div class="wrap">
     <a href="#top" class="logo bl" aria-label="SQUAD">SQUAD</a>
     <nav>
-      <a href="#services">Services</a><a href="#about">About</a>
-      <a class="btn dark sm" href="https://www.instagram.com/squad.mvmnt/">DM us</a>
+      <a href="#services">Our work</a><a href="#about">About</a>
+      <a class="btn dark sm" href="#book">Book us</a>
     </nav>
   </div>
 </header>
@@ -180,15 +195,15 @@ footer a:hover{color:var(--bg)}
     <h1>The right creators.<br>The content, <span class="red">handled.</span></h1>
     <p>We're an influencer marketing agency with a full production house behind it. We find the creators who fit your brand, run the campaign end to end, and shoot and edit the content ourselves.</p>
     <div class="ctas">
-      <a class="btn dark" href="#contact">Start a campaign →</a>
+      <a class="btn dark" href="#book">Book us →</a>
       <a class="btn ghost" href="https://www.instagram.com/reel/DfULxiOtfm8/" id="reel">▶ Watch the showreel</a>
     </div>
   </div>
 </section>
 
 <div class="marq" aria-hidden="true"><div class="track">
-  <span>INFLUENCER CAMPAIGNS</span><i>✦</i><span>CREATOR SOURCING</span><i>✦</i><span>UGC ADS</span><i>✦</i><span>REELS &amp; EDITS</span><i>✦</i><span>BRAND VIDEO</span><i>✦</i><span>SHOOTS</span><i>✦</i>
-  <span>INFLUENCER CAMPAIGNS</span><i>✦</i><span>CREATOR SOURCING</span><i>✦</i><span>UGC ADS</span><i>✦</i><span>REELS &amp; EDITS</span><i>✦</i><span>BRAND VIDEO</span><i>✦</i><span>SHOOTS</span><i>✦</i>
+  <span>INFLUENCER CAMPAIGNS</span><i>✦</i><span>CREATOR SOURCING</span><i>✦</i><span>UGC ADS</span><i>✦</i><span>REELS &amp; EDITS</span><i>✦</i><span>BRAND VIDEO</span><i>✦</i><span>WEDDINGS</span><i>✦</i><span>EVENTS</span><i>✦</i><span>EDITING</span><i>✦</i><span>SOUND</span><i>✦</i>
+  <span>INFLUENCER CAMPAIGNS</span><i>✦</i><span>CREATOR SOURCING</span><i>✦</i><span>UGC ADS</span><i>✦</i><span>REELS &amp; EDITS</span><i>✦</i><span>BRAND VIDEO</span><i>✦</i><span>WEDDINGS</span><i>✦</i><span>EVENTS</span><i>✦</i><span>EDITING</span><i>✦</i><span>SOUND</span><i>✦</i>
 </div></div>
 
 <section class="sec" id="services">
@@ -224,6 +239,20 @@ footer a:hover{color:var(--bg)}
   </div>
 </section>
 
+<section class="sec" id="book">
+  <div class="wrap">
+    <div class="head"><h2>What do you need?</h2><p>Pick a service and a WhatsApp message opens, ready to fill in. We reply with ideas and a price.</p></div>
+    <div class="books">
+      <div class="bk" id="book-wedding"><h3>Weddings</h3><p>The full day on film, plus short clips made for sharing.</p><ul><li>Wedding film</li><li>Highlights</li><li>Reels</li></ul><div class="go"><a class="btn dark" href="https://wa.me/201018016072?text=Hi%20SQUAD%2C%20I%27m%20interested%20in%3A%20Weddings%0AWedding%20date%3A%20%0AVenue%3A%20%0AWhat%20I%20need%20%28film%2C%20highlights%2C%20reels%29%3A%20%0A" target="_blank" rel="noopener">Book your wedding →</a></div></div>
+      <div class="bk" id="book-event"><h3>Events</h3><p>We cover launches, openings and parties, and turn them into content.</p><ul><li>Launches</li><li>Openings</li><li>Parties</li><li>Photo and video</li></ul><div class="go"><a class="btn dark" href="https://wa.me/201018016072?text=Hi%20SQUAD%2C%20I%27m%20interested%20in%3A%20Events%0AEvent%20type%3A%20%0ADate%3A%20%0APlace%3A%20%0A" target="_blank" rel="noopener">Book your event →</a><a class="ex" href="#production">See examples</a></div></div>
+      <div class="bk" id="book-video"><h3>Video production</h3><p>From the idea to the final cut, with our own crew.</p><ul><li>Brand videos</li><li>Ads</li><li>Music videos</li><li>Podcasts</li><li>TV</li></ul><div class="go"><a class="btn dark" href="https://wa.me/201018016072?text=Hi%20SQUAD%2C%20I%27m%20interested%20in%3A%20Video%20production%0AWhat%20we%20are%20shooting%3A%20%0ADate%3A%20%0APlace%3A%20%0A" target="_blank" rel="noopener">Book a shoot →</a><a class="ex" href="#production">See examples</a></div></div>
+      <div class="bk" id="book-editing"><h3>Video editing</h3><p>You have the footage. We cut it, color it and finish it.</p><ul><li>Reels</li><li>Podcasts</li><li>Documentaries</li><li>Music videos</li><li>Films</li><li>Coloring</li><li>VFX</li></ul><div class="go"><a class="btn dark" href="https://wa.me/201018016072?text=Hi%20SQUAD%2C%20I%27m%20interested%20in%3A%20Video%20editing%0AType%20of%20video%3A%20%0AFinal%20length%3A%20%0ADeadline%3A%20%0A" target="_blank" rel="noopener">Send your footage →</a><a class="ex" href="#production">See examples</a></div></div>
+      <div class="bk" id="book-sound"><h3>Sound</h3><p>Music and voice for your song, ad or video.</p><ul><li>Beats</li><li>Recording</li><li>Mixing and mastering</li><li>Voice over</li></ul><div class="go"><a class="btn dark" href="https://wa.me/201018016072?text=Hi%20SQUAD%2C%20I%27m%20interested%20in%3A%20Sound%0AWhat%20I%20need%3A%20%0ADeadline%3A%20%0A" target="_blank" rel="noopener">Book sound work →</a></div></div>
+      <div class="bk" id="book-content"><h3>Content and AI campaigns</h3><p>A plan for your brand, and campaigns built with AI.</p><ul><li>Strategy</li><li>Content plans</li><li>AI campaigns</li></ul><div class="go"><a class="btn dark" href="https://wa.me/201018016072?text=Hi%20SQUAD%2C%20I%27m%20interested%20in%3A%20Content%20and%20AI%20campaigns%0ABrand%3A%20%0AInstagram%20or%20website%3A%20%0AGoal%3A%20%0A" target="_blank" rel="noopener">Plan your content →</a><a class="ex" href="#monthly">See examples</a></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="about">
   <div class="wrap about">
     <img src="assets/work/sadeem-win.jpg" width="1165" height="1259" loading="lazy" alt="Mohy Yasser on stage holding the Sadeem trophy">
@@ -239,8 +268,8 @@ footer a:hover{color:var(--bg)}
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="bl">SQUAD</div>
-    <p>Got a brand, a launch or a month to fill? Send us a DM and we'll come back with creators and a plan.</p>
-    <a class="btn redb" href="https://www.instagram.com/squad.mvmnt/">DM @squad.mvmnt →</a>
+    <p>Got a wedding, an event, a launch or a month to fill? Send us a message and we'll come back with a plan.</p>
+    <div class="ctas"><a class="btn redb" href="https://wa.me/201018016072?text=Hi%20SQUAD%2C%20" target="_blank" rel="noopener">WhatsApp us →</a><a class="btn igb" href="https://www.instagram.com/squad.mvmnt/">Instagram</a></div>
   </div>
 </section>
 </main>
