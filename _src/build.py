@@ -170,7 +170,7 @@ def home():
     feat = [PROJECTS[0], PROJECTS[1], PROJECTS[3]]
     body = f'''
 <section class="hero">
-  <div class="hero-grid">{''.join(f'<img src="assets/img/banner/b{i:02d}.jpg" alt="Interior design inspiration">' for i in range(1, 11))}</div>
+  <div class="hero-grid">{''.join(f'<div><img src="assets/img/banner/b{i:02d}.jpg" alt="Interior design inspiration"></div>' for i in range(1, 11))}</div>
   <div class="shade"></div>
   <div class="wrap hero-in">
     <div class="grow">
