@@ -41,6 +41,30 @@ PROJECTS = [
        kind='Barber shop', compound='Kuala Lumpur, Malaysia', year='2020', scope='Interior design',
        ar='تصميم صالون حلاقة في كوالالمبور، ماليزيا.'),
 ]
+
+# Services: (image in assets/img/svc, English, Arabic, group, short Arabic description)
+SERVICES = [
+  ('01-finish', 'Turnkey finishing', 'تشطيب كامل', 'Full finishing', 'تشطيب متكامل من الاستلام على الطوب حتى التسليم بالمفتاح.'),
+  ('02-item', 'Separate items', 'تشطيب بنود منفصلة', 'Full finishing', 'خد البند اللي محتاجه بس، من غير باكدج تشطيب كامل.'),
+  ('03-design', 'Interior design and 3D', 'تصميم داخلي و 3D', 'Design', 'تصميم كل مساحة مع صور 3D واقعية قبل التنفيذ.'),
+  ('04-plan', 'Floor plan study', 'دراسة المخطط', 'Design', 'دراسة وتعديل المخطط عشان كل متر يتستغل صح.'),
+  ('05-gypsum', 'Gypsum board', 'جبس بورد', 'Finishing', 'أسقف وديكورات جبس بورد بإضاءة مخفية.'),
+  ('06-paint', 'Paint and textures', 'دهانات', 'Finishing', 'دهانات وتشطيبات حوائط بخامات معتمدة.'),
+  ('07-floor', 'Flooring', 'أرضيات', 'Finishing', 'رخام، بورسلين، باركيه، وتركيب بمناسيب مظبوطة.'),
+  ('08-bath', 'Bathrooms', 'حمامات كاملة', 'Finishing', 'حمامات كاملة من التأسيس للأطقم والإكسسوارات.'),
+  ('09-elec', 'Electrical works', 'أعمال الكهرباء', 'Electrical and smart', 'تأسيس وتشطيب كهرباء بالكامل، من الشقة للقصر.'),
+  ('10-smart', 'KNX and smart home', 'KNX و Smart Home', 'Electrical and smart', 'تحكم كامل KNX، سينات إضاءة، كاميرات، إنتركم، شبكات وصوت.'),
+  ('11-light', 'Lighting design', 'تصميم وتنفيذ الإضاءة', 'Electrical and smart', 'تصميم إضاءة لكل مساحة وتنفيذها.'),
+  ('12-plumb', 'Plumbing', 'تأسيس السباكة', 'Plumbing, insulation and AC', 'تأسيس سباكة وصرف وتغذية بخامات مضمونة.'),
+  ('13-insul', 'Waterproofing and insulation', 'العزل المائي والحراري', 'Plumbing, insulation and AC', 'عزل مائي وحراري للحمامات والمطابخ والأسطح.'),
+  ('14-aircon', 'AC and ventilation', 'التكييف والتهوية', 'Plumbing, insulation and AC', 'تكييف وتهوية وشفاطات وتدفئة.'),
+  ('15-kitchen', 'Kitchens', 'مطابخ', 'Kitchens and dressing', 'تصميم وتنفيذ مطابخ على المقاس.'),
+  ('16-dressing', 'Dressing rooms', 'دريسنج روم', 'Kitchens and dressing', 'دريسنج روم على المقاس بإضاءة داخلية.'),
+  ('17-pool', 'Swimming pools', 'حمامات سباحة', 'Outdoor and furniture', 'تنفيذ حمامات سباحة من الحفر حتى الموزاييك.'),
+  ('18-windows', 'Aluminium and UPVC', 'ألوميتال و UPVC', 'Outdoor and furniture', 'شبابيك وأبواب ألوميتال و UPVC.'),
+  ('19-mobjects', 'Furniture by Mobjects', 'فرش من Mobjects', 'Outdoor and furniture', 'فرش وقطع ديكور من Mobjects.'),
+]
+SEPARATE_ITEMS = ['تأسيس الكهرباء', 'تأسيس السباكة', 'شفاطات وتهوية', 'العزل المائي والحراري', 'التدفئة', 'جبس بورد', 'دهانات', 'أرضيات', 'حمامات', 'إضاءة', 'Smart Home', 'تكييف', 'مطابخ', 'دريسنج', 'ألوميتال و UPVC']
 CATS = [('all', 'All'), ('apartments', 'Apartments'), ('villas', 'Villas'), ('construction', 'Construction'), ('commercial', 'Commercial')]
 CAT_LABEL = dict(CATS)
 e = html.escape
@@ -51,6 +75,49 @@ def imgs(p):
 def meta(p):
     one = dict(apartments='Apartment', villas='Villa', construction='Construction', commercial='Commercial')
     return ' · '.join(x for x in [one[p['cat']], p['scope'], p['year']] if x)
+
+def wa(text):
+    import urllib.parse
+    return WA + '?text=' + urllib.parse.quote(text)
+
+def svc_card(sv, root):
+    img, en, ar, grp, desc = sv
+    return f'''<a class="svc-card" href="{wa('السلام عليكم، محتاج استفسار عن: ' + ar)}">
+  <img src="{root}assets/img/svc/{img}.jpg" alt="{e(en)}" loading="lazy">
+  <div class="mono">{e(grp)}</div>
+  <div class="ct">{e(en)}</div>
+  <p class="ar">{e(desc)}</p>
+</a>'''
+
+def separate_band(root):
+    chips = ''.join(f'<span>{e(x)}</span>' for x in SEPARATE_ITEMS)
+    return f'''<section class="sep">
+  <div class="wrap sec split center">
+    <img src="{root}assets/img/svc/02-item.jpg" alt="Separate-item finishing" class="sep-img">
+    <div class="grow1">
+      <div class="mono">Separate-item finishing</div>
+      <h2>Take only the item you need.</h2>
+      <p class="ar">خدمة التشطيب المنفصل: كل بند بيتباع كخدمة لوحده. لو محتاج تأسيس كهرباء بس، أو سباكة، أو عزل، أو شفاطات، أو تدفئة، نعمله لوحده بنفس فريقنا ونفس الجودة، من غير ما تاخد باكدج تشطيب كامل.</p>
+      <div class="items">{chips}</div>
+      <a class="btn darkb" href="{wa('السلام عليكم، محتاج بند منفصل في التشطيب')}">Ask about one item on WhatsApp</a>
+    </div>
+  </div>
+</section>'''
+
+def services_page():
+    groups = []
+    for g in dict.fromkeys(sv[3] for sv in SERVICES):
+        cards = ''.join(svc_card(sv, '../') for sv in SERVICES if sv[3] == g)
+        groups.append(f'<h2 class="grp">{e(g)}</h2><div class="svc-grid">{cards}</div>')
+    body = f'''
+<section class="wrap sec">
+  <h1>Services</h1>
+  <p class="ar lead">كل البنود اللي بنعملها، من التصميم والمخطط لحد آخر قطعة فرش. دوس على أي خدمة وابعتلنا على واتساب.</p>
+</section>
+{separate_band('../')}
+<section class="wrap sec">{''.join(groups)}</section>
+<section class="dark"><div class="wrap sec row between"><h2>Not sure what you need?</h2><a class="btn light" href="{WA}">WhatsApp {WA_TXT}</a></div></section>'''
+    return page('Services | Mohy Yasser Developments', 'Every service MY Developments offers: turnkey or separate-item finishing, design, electrical and KNX smart home, plumbing, insulation, AC, kitchens, dressing rooms, pools, aluminium and UPVC.', body, '../')
 
 def page(title, desc, body, root, dark_header=False):
     logo = 'logo-white.png' if dark_header else 'logo-dark.png'
@@ -71,7 +138,7 @@ def page(title, desc, body, root, dark_header=False):
 <header class="top{' over' if dark_header else ''}">
   <a href="{root}"><img src="{root}assets/img/{logo}" alt="Mohy Yasser Developments" class="logo"></a>
   <nav>
-    <a href="{root}projects/">Projects</a><a href="{root}#services">Services</a><a href="{root}#about">About</a><a href="{root}#contact">Contact</a>
+    <a href="{root}projects/">Projects</a><a href="{root}services/">Services</a><a href="{root}#about">About</a><a href="{root}#contact">Contact</a>
     <a class="pill" href="{WA}">WhatsApp {WA_TXT}</a>
   </nav>
 </header>
@@ -98,9 +165,6 @@ def card(p, root):
 
 def home():
     feat = [PROJECTS[0], PROJECTS[1], PROJECTS[4]]
-    services = [('Interior design', 'تصميم داخلي ومخططات وصور 3D'), ('Turnkey finishing', 'تشطيب متكامل حتى التسليم'),
-                ('Construction', 'إنشاءات وحمامات سباحة'), ('Electrical and smart home', 'كهرباء وأنظمة ذكية KNX'),
-                ('HVAC and ventilation', 'تكييف وتهوية'), ('Single-item finishing', 'التشطيب المنفصل: كل بند لوحده')]
     body = f'''
 <section class="hero">
   <img src="assets/img/hero.jpg" alt="Finished dining hall, Twin House, Mountain View Hyde Park">
@@ -133,16 +197,18 @@ def home():
   <div class="grid">{''.join(card(p, '') for p in feat)}</div>
 </section>
 <section id="services" class="dark">
-  <div class="wrap sec split">
-    <div class="grow1">
+  <div class="wrap sec">
+    <div class="row between">
       <h2>One team,<br>every trade.</h2>
-      <p class="ar">فريق واحد مسؤول عن كل مرحلة، وتقدر تاخد الخدمة كاملة أو بند واحد بس.</p>
+      <p class="ar" style="margin:0">فريق واحد مسؤول عن كل مرحلة، وتقدر تاخد الخدمة كاملة أو بند واحد بس.</p>
     </div>
-    <div class="svc">{''.join(f'<div><b>{a}</b><span class="ar">{b}</span></div>' for a, b in services)}</div>
+    <div class="svc-mini">{''.join(f'<a href="services/"><img src="assets/img/svc/{sv[0]}.jpg" alt="{e(sv[1])}" loading="lazy"><b>{e(sv[1])}</b></a>' for sv in SERVICES[:10])}</div>
+    <a class="btn light" href="services/" style="margin-top:28px">All {len(SERVICES)} services</a>
   </div>
 </section>
+{separate_band('')}
 <section id="about" class="wrap sec split center">
-  <img class="about-img" src="assets/img/twin-02.jpg" alt="Entrance, Twin House, Hyde Park">
+  <div class="about-img"><img src="assets/img/mohy.webp" alt="Mohy Yasser, architect"></div>
   <div class="grow1">
     <div class="mono">About</div>
     <h2>Mohy Yasser, architect.</h2>
@@ -241,11 +307,12 @@ def w(path, s):
 
 w(OUT + '/index.html', home())
 w(OUT + '/projects/index.html', projects_page())
+w(OUT + '/services/index.html', services_page())
 for i, p in enumerate(PROJECTS):
     w(f"{OUT}/projects/{p['slug']}/index.html", project_page(i, p))
 w(OUT + '/404.html', page('Page not found | Mohy Yasser Developments', 'Page not found', '<section class="wrap sec cta"><h1>Page not found.</h1><p><a class="btn darkb" href="/">Go to the home page</a></p></section>', '/'))
 w(OUT + '/CNAME', 'mohyyasser.com\n')
 w(OUT + '/robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://mohyyasser.com/sitemap.xml\n')
-urls = ['', 'projects/'] + [f"projects/{p['slug']}/" for p in PROJECTS]
+urls = ['', 'projects/', 'services/'] + [f"projects/{p['slug']}/" for p in PROJECTS]
 w(OUT + '/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://mohyyasser.com/{u}</loc></url>' for u in urls) + '</urlset>\n')
 print('built', len(PROJECTS), 'projects')
