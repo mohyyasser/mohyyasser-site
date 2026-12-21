@@ -25,9 +25,6 @@ PROJECTS = [
   dict(slug='swimming-pools', img='pools', cat='construction', name='Private swimming pools', place='Egypt',
        kind='Swimming pools', compound='Private villas', year='', scope='Build and finishing',
        ar='تنفيذ حمامات سباحة خاصة من الحفر والخرسانة حتى الموزاييك والتشطيب النهائي.'),
-  dict(slug='mosque', img='mosque', cat='construction', name='Mosque', place='Egypt',
-       kind='Mosque', compound='', year='', scope='Design and build',
-       ar='تصميم وتنفيذ مسجد: الواجهات والمئذنة والتشطيبات الداخلية.'),
   dict(slug='anwaar-residence', img='anwaar', cat='construction', name='ANWAAR Residence', place='North Coast',
        kind='Residential development', compound='North Coast', year='2026', scope='Real estate development concept',
        ar='فكرة تطوير عقاري لمشروع سكني في الساحل الشمالي: الهوية، الموقع، والمباني.'),
@@ -190,7 +187,7 @@ def home():
   </div>
 </section>
 <section class="wrap stats">
-  <div><b>10<sup class="blue">+</sup></b><span>projects in the portfolio</span></div>
+  <div><b>{len(PROJECTS)}<sup class="blue">+</sup></b><span>projects in the portfolio</span></div>
   <div><b>3<sup class="red">+</sup></b><span>countries: Egypt, Hungary, Malaysia</span></div>
   <div><b>2020</b><span>first project delivered</span></div>
   <div><b>A–Z</b><span>from the plan to the keys</span></div>
@@ -291,6 +288,7 @@ def project_page(i, p):
         extra = sorted(f[:-4] for f in os.listdir(IMG) if f.startswith(p['img'] + '-before-'))
         gallery += [x for x in extra if x != b]
     gal = ''.join(f'<a href="{root}assets/img/{x}.jpg"><img src="{root}assets/img/{x}.jpg" alt="{e(p["name"])}" loading="lazy"></a>' for x in gallery)
+    gal_sec = f'<section class="wrap sec"><h2>Gallery</h2><div class="gal">{gal}</div></section>' if gal else ''
     body = f'''
 <section class="wrap sec0">
   <a class="mono" href="{root}projects/">← All projects</a>
@@ -302,10 +300,7 @@ def project_page(i, p):
   <div class="facts">{facts}</div>
 </section>
 {ba}
-<section class="wrap sec">
-  <h2>Gallery</h2>
-  <div class="gal">{gal}</div>
-</section>
+{gal_sec}
 <section class="dark"><div class="wrap sec row between">
   <div><h2>Want this for your home?</h2><p class="ar">ابعتلنا اسم الكمبوند والمساحة على واتساب.</p></div>
   <a class="btn light" href="{WA}">WhatsApp {WA_TXT}</a></div></section>
