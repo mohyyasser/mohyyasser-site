@@ -22,9 +22,6 @@ PROJECTS = [
   dict(slug='villa-el-alamein', img='villa', cat='villas', name='Residential Villa', place='El Alamein',
        kind='Villa', compound='El Alamein', year='2022', scope='Exterior design',
        ar='تصميم واجهات فيلا سكنية في العلمين: خطوط أفقية، خشب، ومظلات خرسانية.'),
-  dict(slug='swimming-pools', img='pools', cat='construction', name='Private swimming pools', place='Egypt',
-       kind='Swimming pools', compound='Private villas', year='', scope='Build and finishing',
-       ar='تنفيذ حمامات سباحة خاصة من الحفر والخرسانة حتى الموزاييك والتشطيب النهائي.'),
   dict(slug='anwaar-residence', img='anwaar', cat='construction', name='ANWAAR Residence', place='North Coast',
        kind='Residential development', compound='North Coast', year='2026', scope='Real estate development concept',
        ar='فكرة تطوير عقاري لمشروع سكني في الساحل الشمالي: الهوية، الموقع، والمباني.'),
@@ -170,7 +167,7 @@ def card(p, root):
 </a>'''
 
 def home():
-    feat = [PROJECTS[0], PROJECTS[1], PROJECTS[4]]
+    feat = [PROJECTS[0], PROJECTS[1], PROJECTS[3]]
     body = f'''
 <section class="hero">
   <img src="assets/img/hero.jpg" alt="Finished dining hall, Twin House, Mountain View Hyde Park">
@@ -232,6 +229,7 @@ def home():
   <h2 class="xl">Start your project.</h2>
   <p class="ar">ابعتلنا المخطط على واتساب ونرجعلك بدراسة مبدئية.</p>
   <a class="btn darkb" href="{WA}">WhatsApp {WA_TXT}</a>
+  <p class="ig"><a href="https://www.instagram.com/my_developments">Instagram @my_developments</a></p>
 </section>'''
     return page('Mohy Yasser Developments | Design, finishing and construction',
                 'Portfolio of MY Developments: apartments, villas and construction projects in New Cairo, the North Coast and beyond. WhatsApp 010 180 160 72.',

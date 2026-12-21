@@ -142,3 +142,4 @@ h2.grp:first-child{margin-top:0}
 .about-img img{height:94%;width:auto;object-fit:contain}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px;margin-top:32px}
 .vids video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#111;display:block}
+.cta .ig{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:14px}.cta .ig a{color:inherit;text-decoration:underline;text-underline-offset:3px}
