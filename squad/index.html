@@ -57,6 +57,12 @@ section.sec{padding:96px 0;border-bottom:1px solid var(--line)}
 .head h2{font-size:clamp(38px,5.4vw,60px);line-height:1;font-weight:700;letter-spacing:-.04em}
 .head p{max-width:420px;color:var(--mute);font-size:15px}
 .num{color:var(--red);font-size:12px;font-weight:700;letter-spacing:.06em}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about img{display:block;width:100%;height:auto}
+.about h2{font-size:clamp(38px,5.4vw,60px);line-height:1;font-weight:700;letter-spacing:-.04em;margin:14px 0 22px}
+.about p{font-size:18px;color:#2a2826;max-width:460px}
+.about p+p{margin-top:14px}
+#about{scroll-margin-top:64px}
 .svc{border-top:1.5px solid var(--line)}
 .row{border-bottom:1.5px solid var(--line);scroll-margin-top:64px;transition:background .25s,color .25s}
 .row h3{font:inherit}
@@ -162,6 +168,7 @@ footer a:hover{color:var(--bg)}
   .mosaic{margin:0 -24px}
   .mosaic.land{grid-template-columns:1fr 1fr}
   .mosaic.caps{margin:0}
+  .about{grid-template-columns:1fr;gap:28px}
   .mosaic.land .card:first-child:nth-last-child(3){grid-column:1/-1}
   .mosaic .stat{font-size:13px;line-height:1.25;padding:26px 10px 9px}
   .mosaic .th .play{width:28px;height:28px;font-size:9px;right:8px;top:8px}
@@ -181,7 +188,7 @@ footer a:hover{color:var(--bg)}
   <div class="wrap">
     <a href="#top" class="logo bl" aria-label="SQUAD">SQUAD</a>
     <nav>
-      <a href="#services">Services</a><a href="#creators">Creators</a><a href="#process">Process</a>
+      <a href="#services">Services</a><a href="#about">About</a><a href="#creators">Creators</a><a href="#process">Process</a>
       <a class="btn dark sm" href="https://www.instagram.com/squad.mvmnt/">DM us</a>
     </nav>
   </div>
@@ -234,6 +241,18 @@ footer a:hover{color:var(--bg)}
         <div class="info"><p>A brand built from A to Z: the name, the look, and the content that sells it.<small>Name &amp; logo · Visual identity · Product visuals · Social pages</small></p><span class="see">See the work</span></div>
         <div class="panel" id="branding-work" hidden></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap about">
+    <img src="assets/work/sadeem-win.jpg" width="1165" height="1259" loading="lazy" alt="Mohy Yasser on stage holding the Sadeem trophy">
+    <div>
+      <div class="num">ABOUT</div>
+      <h2>Run by the winner of Sadeem.</h2>
+      <p>SQUAD is led by Mohy Yasser. In 2019 he won season 2 of Sadeem, the Arab world's competition for digital content creators, against 19 other contestants.</p>
+      <p>He knows the job from the creator's side: what makes people stop, watch and share.</p>
     </div>
   </div>
 </section>
