@@ -7,6 +7,7 @@
    brand: name of a brand; all its pieces open together as one tight grid, 3 per row
    strip: 1-6 picks which pieces show in the preview while the service is closed (stripThumb: a taller crop for it, or a list of crops)
    stat: short number shown on the picture, e.g. "9.3M views"
+   cap: line shown under the picture inside a brand grid
    Example: {service:"production", title:"Summer launch", client:"Brand", link:"https://youtu.be/XXXXXXXXXXX"},
 */
 window.SQUAD_WORK = [
@@ -28,6 +29,9 @@ window.SQUAD_WORK = [
   {service:"monthly", brand:"Strategy & content plans", title:"Visual harmony", link:"assets/work/plan-harmony.jpg", wide:true},
   {service:"monthly", brand:"Strategy & content plans", title:"Before and after video idea", link:"assets/work/plan-beforeafter.jpg", wide:true},
   {service:"monthly", brand:"Strategy & content plans", title:"3D viral ad idea", link:"assets/work/plan-viral.jpg", wide:true},
+  {service:"production", brand:"Music videos", title:"Tameneny, Resha Costa x Samara Now", cap:"Edited by SQUAD · 43M views", link:"https://youtu.be/z33TK7b2X2E", thumb:"assets/work/mv-tameneny.jpg", wide:true, strip:0.6, stripThumb:"assets/work/mv-tameneny-tall.jpg"},
+  {service:"production", brand:"Music videos", title:"Pluto, DizzyTooSkinny x Afroto", cap:"Full SQUAD production · 1.9M views", link:"https://youtu.be/iT6lIoBjAzY", thumb:"assets/work/mv-pluto.jpg", wide:true, strip:1.5, stripThumb:"assets/work/mv-pluto-tall.jpg"},
+  {service:"production", brand:"Music videos", title:"Rushdan, teaser", cap:"Full SQUAD production", link:"https://www.instagram.com/tv/CVz3nwngURZ/", thumb:"assets/work/mv-rushdan.jpg", wide:true},
   {service:"production", brand:"AKTI by Zahra, directed by Mohy Yasser", title:"Padel courts and lake", link:"assets/work/akti-padel.jpg"},
   {service:"production", brand:"AKTI by Zahra, directed by Mohy Yasser", title:"AKTI plaza", link:"assets/work/akti-plaza.jpg", strip:1},
   {service:"production", brand:"AKTI by Zahra, directed by Mohy Yasser", title:"Boulevard", link:"assets/work/akti-boulevard.jpg"},

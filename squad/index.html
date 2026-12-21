@@ -86,7 +86,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .brand h4{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:16px}
 .mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
 .mosaic.land .th{aspect-ratio:16/9}
-.mosaic .card b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mosaic:not(.caps) .card b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mosaic.caps{gap:22px 12px}
 .stat{position:absolute;left:0;bottom:0;padding:34px 14px 12px;right:0;font-style:normal;font-size:15px;font-weight:600;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 .works{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 16px}
 .card{display:block;width:100%;font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer}
@@ -160,6 +161,9 @@ footer a:hover{color:var(--bg)}
   .prev span:nth-child(n+5){display:none}
   .mosaic{margin:0 -24px}
   .mosaic.land{grid-template-columns:1fr 1fr}
+  .mosaic.caps{margin:0}
+  .mosaic.land .card:first-child:nth-last-child(3){grid-column:1/-1}
+  .mosaic .stat{font-size:13px;line-height:1.25;padding:26px 10px 9px}
   .mosaic .th .play{width:28px;height:28px;font-size:9px;right:8px;top:8px}
   .works{grid-template-columns:1fr 1fr;gap:22px 12px}
   .tiers{grid-template-columns:1fr 1fr}
@@ -217,7 +221,7 @@ footer a:hover{color:var(--bg)}
       </div>
       <div class="row" id="production">
         <h3><button class="top" aria-expanded="false" aria-controls="production-work"><span class="num">03</span><span class="name">Content production</span><span class="plus" aria-hidden="true"></span></button></h3>
-        <div class="info"><p>Our own crew shoots and edits, so the content looks like your brand, not like a random post.<small>Shoots on location · UGC-style ads · Reels &amp; short-form edits · Brand videos</small></p><span class="see">See the work</span></div>
+        <div class="info"><p>Our own crew shoots and edits, so the content looks like your brand, not like a random post.<small>Shoots on location · UGC-style ads · Reels &amp; short-form edits · Brand videos · Music videos</small></p><span class="see">See the work</span></div>
         <div class="panel" id="production-work" hidden></div>
       </div>
       <div class="row" id="monthly">
@@ -284,7 +288,7 @@ footer a:hover{color:var(--bg)}
 
 <footer><div class="wrap"><span>© 2026 SQUAD Productions</span><span>Cairo, Egypt</span></div></footer>
 <dialog id="player" aria-label="Work"><div class="dtop"><b></b><button class="x" aria-label="Close">×</button></div><div class="stage"></div><a class="out" target="_blank" rel="noopener">Open original</a></dialog>
-<script src="work.js?v=8"></script>
+<script src="work.js?v=9"></script>
 <script>
 (()=>{
 const WORK=window.SQUAD_WORK||[],esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -305,10 +309,10 @@ const rows=[...document.querySelectorAll(".row")],dlg=document.getElementById("p
 rows.forEach(r=>{
   const list=WORK.map((w,i)=>({...w,i})).filter(w=>w.service===r.id),p=r.querySelector(".panel");
   const cover=w=>w.thumb||parse(w).thumb;
-  const card=w=>`<button class="card" data-i="${w.i}"><span class="th">${cover(w)?`<img src="${esc(cover(w))}" alt="" loading="lazy">`:`<span class="big bl">S</span>`}${w.photos||parse(w).img?"":`<span class="play" aria-hidden="true">▶</span>`}${w.stat?`<i class="stat">${esc(w.stat)}</i>`:""}</span><b>${esc(w.title)}</b>${w.brand?"":`<em>${esc(w.client)}</em>`}</button>`;
+  const card=w=>`<button class="card" data-i="${w.i}"><span class="th">${cover(w)?`<img src="${esc(cover(w))}" alt="" loading="lazy">`:`<span class="big bl">S</span>`}${w.photos||parse(w).img?"":`<span class="play" aria-hidden="true">▶</span>`}${w.stat?`<i class="stat">${esc(w.stat)}</i>`:""}</span><b>${esc(w.title)}</b>${w.brand?(w.cap?`<em>${esc(w.cap)}</em>`:""):`<em>${esc(w.client)}</em>`}</button>`;
   const solo=list.filter(w=>!w.brand),brands=[...new Set(list.map(w=>w.brand).filter(Boolean))];
   p.innerHTML=(solo.length?`<div class="works">${solo.map(card).join("")}</div>`:"")
-    +brands.map(n=>`<div class="brand"><h4>${esc(n)}</h4><div class="mosaic${list.filter(w=>w.brand===n).every(w=>w.wide)?" land":""}">${list.filter(w=>w.brand===n).map(card).join("")}</div></div>`).join("")
+    +brands.map(n=>`<div class="brand"><h4>${esc(n)}</h4><div class="mosaic${list.filter(w=>w.brand===n).every(w=>w.wide)?" land":""}${list.some(w=>w.brand===n&&w.cap)?" caps":""}">${list.filter(w=>w.brand===n).map(card).join("")}</div></div>`).join("")
     +(list.length?"":`<p class="none">Want to see recent work? <a href="https://www.instagram.com/squad.mvmnt/">DM us for samples</a></p>`)
     +`<button class="share">Copy link to this work</button>`;
   // Preview strip, visible while the service is closed
