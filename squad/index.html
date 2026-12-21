@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SQUAD Productions | Influencer marketing agency, Cairo</title>
-<meta name="description" content="SQUAD is an influencer marketing agency with a full production house behind it. The right creators, the content handled. Cairo / MENA.">
-<meta property="og:title" content="SQUAD Productions | Influencer marketing agency, Cairo">
-<meta property="og:description" content="The right creators. The content, handled. Influencer campaigns, content production and monthly content from Cairo.">
+<title>SQUAD Productions | Video, weddings, events and content, Cairo</title>
+<meta name="description" content="SQUAD Productions takes care of your production needs: video, editing, weddings, events, music and brand content. Cairo / MENA.">
+<meta property="og:title" content="SQUAD Productions | Video, weddings, events and content, Cairo">
+<meta property="og:description" content="We take care of your production needs: video, editing, weddings, events, music and brand content.">
 <meta property="og:image" content="https://mohyyasser.com/squad/assets/og.png">
 <meta name="theme-color" content="#f1ece2">
 <link rel="icon" href="assets/favicon.png">
@@ -39,18 +39,16 @@ nav a:hover{color:var(--red)}
 .btn.redb{background:var(--red);border-color:var(--red);color:#fff}
 .btn.redb:hover{background:#fff;color:var(--red);border-color:#fff}
 /* hero */
-.hero{padding:88px 0 56px}
+.hero{padding:56px 0 44px}
 .kick{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.hero h1{font-size:clamp(46px,9.2vw,112px);line-height:.98;font-weight:700;letter-spacing:-.045em;margin:26px 0 30px}
-.hero p{max-width:600px;font-size:19px;color:#2a2826}
+.hero h1{font-size:clamp(32px,4.6vw,54px);line-height:1.06;font-weight:700;letter-spacing:-.035em;margin:14px 0 26px;text-wrap:balance}
 .ctas{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
-/* marquee */
-.marq{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:14px 0;font-size:13.5px;font-weight:700;letter-spacing:.08em}
-.marq .track{display:inline-flex;animation:mq 30s linear infinite}
-.marq span{padding:0 22px}
-.marq i{color:var(--red);font-style:normal}
-@keyframes mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.marq .track{animation:none}}
+/* photo banner */
+.ban{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--ink)}
+.ban a{position:relative;display:block;overflow:hidden;aspect-ratio:4/5}
+.ban img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ban a:hover img{transform:scale(1.04)}
+.ban span{position:absolute;inset:auto 0 0;padding:44px 16px 14px;color:#fff;font-size:20px;font-weight:600;letter-spacing:-.01em;background:linear-gradient(transparent,rgba(0,0,0,.78))}
 /* sections */
 section.sec{padding:96px 0;border-bottom:1px solid var(--line)}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:44px}
@@ -150,7 +148,10 @@ footer a:hover{color:var(--bg)}
 /* mobile */
 @media (max-width:860px){
   nav a:not(.btn){display:none}
-  .hero{padding:60px 0 44px}.hero p{font-size:17px}
+  .hero{padding:40px 0 34px}
+  .ban{grid-template-columns:repeat(6,1fr)}
+  .ban a{grid-column:span 2}.ban a:nth-child(-n+2){grid-column:span 3;aspect-ratio:1}
+  .ban span{font-size:16px;padding:34px 12px 10px}
   section.sec{padding:68px 0}
   .head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:32px}
   .row{margin:0 -24px}
@@ -191,20 +192,19 @@ footer a:hover{color:var(--bg)}
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <div class="kick">SQUAD Productions · Cairo / MENA</div>
-    <h1>The right creators.<br>The content, <span class="red">handled.</span></h1>
-    <p>We're an influencer marketing agency with a full production house behind it. We find the creators who fit your brand, run the campaign end to end, and shoot and edit the content ourselves.</p>
-    <div class="ctas">
-      <a class="btn dark" href="#book">Book us →</a>
-      <a class="btn ghost" href="https://www.instagram.com/reel/DfULxiOtfm8/" id="reel">▶ Watch the showreel</a>
-    </div>
+    <div class="kick">SQUAD Productions</div>
+    <h1>We take care of your production needs.</h1>
+    <a class="btn dark" href="#book">Book us →</a>
   </div>
 </section>
 
-<div class="marq" aria-hidden="true"><div class="track">
-  <span>INFLUENCER CAMPAIGNS</span><i>✦</i><span>CREATOR SOURCING</span><i>✦</i><span>UGC ADS</span><i>✦</i><span>REELS &amp; EDITS</span><i>✦</i><span>BRAND VIDEO</span><i>✦</i><span>WEDDINGS</span><i>✦</i><span>EVENTS</span><i>✦</i><span>EDITING</span><i>✦</i><span>SOUND</span><i>✦</i>
-  <span>INFLUENCER CAMPAIGNS</span><i>✦</i><span>CREATOR SOURCING</span><i>✦</i><span>UGC ADS</span><i>✦</i><span>REELS &amp; EDITS</span><i>✦</i><span>BRAND VIDEO</span><i>✦</i><span>WEDDINGS</span><i>✦</i><span>EVENTS</span><i>✦</i><span>EDITING</span><i>✦</i><span>SOUND</span><i>✦</i>
-</div></div>
+<div class="ban">
+  <a href="#book-video"><img src="assets/banner/video.jpg" alt="" width="640" height="800"><span>Video</span></a>
+  <a href="#book-editing"><img src="assets/banner/editing.jpg" alt="" width="640" height="800"><span>Editing</span></a>
+  <a href="#book-wedding"><img src="assets/banner/weddings.jpg" alt="" width="640" height="800"><span>Weddings</span></a>
+  <a href="#book-event"><img src="assets/banner/events.jpg" alt="" width="640" height="800"><span>Events</span></a>
+  <a href="#book-sound"><img src="assets/banner/music.jpg" alt="" width="640" height="800"><span>Music</span></a>
+</div>
 
 <section class="sec" id="services">
   <div class="wrap">
@@ -316,7 +316,6 @@ function play(w){
   stage.innerHTML=v.src?`<iframe src="${esc(v.src)}" title="${esc(w.title)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`:v.video?`<video src="${esc(v.video)}" controls autoplay playsinline></video>`:`<img src="${esc(v.img)}" alt="${esc(w.title)}">`;
   dlg.showModal();document.body.style.overflow="hidden";
 }
-document.getElementById("reel").addEventListener("click",e=>{const w=WORK.find(x=>x.title==="Showreel");if(w){e.preventDefault();play(w)}});
 document.querySelector(".svc").addEventListener("click",e=>{
   const r=e.target.closest(".row");if(!r)return;
   const c=e.target.closest(".card"),s=e.target.closest(".share");
