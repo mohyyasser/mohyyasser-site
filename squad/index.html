@@ -78,6 +78,14 @@ section.sec{padding:96px 0;border-bottom:1px solid var(--line)}
 .row.open .num,.row:hover .num{color:#ff5a4f}
 button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .panel{padding:0 24px 40px}
+.prev{display:flex;gap:8px;padding:0 24px 34px 100px;cursor:pointer}
+.row.open .prev{display:none}
+.prev span{position:relative;flex:0 0 calc((100% - 40px)/6);aspect-ratio:4/5;overflow:hidden;background:#2a2826}
+.prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.brand+.brand,.works+.brand{margin-top:44px}
+.brand h4{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:16px}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.mosaic .card b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .works{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 16px}
 .card{display:block;width:100%;font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer}
 .th{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#2a2826}
@@ -145,6 +153,11 @@ footer a:hover{color:var(--bg)}
   .row .info{padding:0 24px 26px;flex-direction:column;align-items:flex-start;gap:14px}
   .row .info p{font-size:15.5px}
   .panel{padding:0 24px 40px}
+  .prev{padding:0 24px 28px;gap:6px}
+  .prev span{flex-basis:calc((100% - 18px)/4)}
+  .prev span:nth-child(n+5){display:none}
+  .mosaic{margin:0 -24px}
+  .mosaic .th .play{width:28px;height:28px;font-size:9px;right:8px;top:8px}
   .works{grid-template-columns:1fr 1fr;gap:22px 12px}
   .tiers{grid-template-columns:1fr 1fr}
   .tiers>div:nth-child(2){border-right:0}
@@ -263,7 +276,7 @@ footer a:hover{color:var(--bg)}
 
 <footer><div class="wrap"><span>© 2026 SQUAD Productions</span><span>Cairo, Egypt</span></div></footer>
 <dialog id="player" aria-label="Work"><div class="dtop"><b></b><button class="x" aria-label="Close">×</button></div><div class="stage"></div><a class="out" target="_blank" rel="noopener">Open original</a></dialog>
-<script src="work.js?v=3"></script>
+<script src="work.js?v=4"></script>
 <script>
 (()=>{
 const WORK=window.SQUAD_WORK||[],esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -283,10 +296,16 @@ function parse(w){
 const rows=[...document.querySelectorAll(".row")],dlg=document.getElementById("player"),stage=dlg.querySelector(".stage");
 rows.forEach(r=>{
   const list=WORK.map((w,i)=>({...w,i})).filter(w=>w.service===r.id),p=r.querySelector(".panel");
-  p.innerHTML=(list.length?`<div class="works">${list.map(w=>{const t=w.thumb||parse(w).thumb;
-    return `<button class="card" data-i="${w.i}"><span class="th">${t?`<img src="${esc(t)}" alt="" loading="lazy">`:`<span class="big bl">S</span>`}${w.photos||parse(w).img?"":`<span class="play" aria-hidden="true">▶</span>`}</span><b>${esc(w.title)}</b><em>${esc(w.client)}</em></button>`}).join("")}</div>`
-    :`<p class="none">Want to see recent work? <a href="https://www.instagram.com/squad.mvmnt/">DM us for samples</a></p>`)
+  const cover=w=>w.thumb||parse(w).thumb;
+  const card=w=>`<button class="card" data-i="${w.i}"><span class="th">${cover(w)?`<img src="${esc(cover(w))}" alt="" loading="lazy">`:`<span class="big bl">S</span>`}${w.photos||parse(w).img?"":`<span class="play" aria-hidden="true">▶</span>`}</span><b>${esc(w.title)}</b>${w.brand?"":`<em>${esc(w.client)}</em>`}</button>`;
+  const solo=list.filter(w=>!w.brand),brands=[...new Set(list.map(w=>w.brand).filter(Boolean))];
+  p.innerHTML=(solo.length?`<div class="works">${solo.map(card).join("")}</div>`:"")
+    +brands.map(n=>`<div class="brand"><h4>${esc(n)}</h4><div class="mosaic">${list.filter(w=>w.brand===n).map(card).join("")}</div></div>`).join("")
+    +(list.length?"":`<p class="none">Want to see recent work? <a href="https://www.instagram.com/squad.mvmnt/">DM us for samples</a></p>`)
     +`<button class="share">Copy link to this work</button>`;
+  // Preview strip, visible while the service is closed
+  const pics=list.map(cover).filter(Boolean).slice(0,6);
+  if(pics.length)p.insertAdjacentHTML("beforebegin",`<div class="prev" aria-hidden="true">${pics.map(t=>`<span><img src="${esc(t)}" alt="" loading="lazy"></span>`).join("")}</div>`);
 });
 function toggle(r,on){rows.forEach(x=>{const o=x===r&&on;x.classList.toggle("open",o);x.querySelector(".panel").hidden=!o;x.querySelector(".top").setAttribute("aria-expanded",o);x.querySelector(".see").textContent=o?"Close":"See the work"});}
 function fromHash(){const r=rows.find(x=>"#"+x.id===location.hash);if(r){toggle(r,true);r.scrollIntoView();}}
@@ -304,7 +323,7 @@ document.querySelector(".svc").addEventListener("click",e=>{
   if(s){const url=location.origin+location.pathname+"#"+r.id;
     if(navigator.share&&matchMedia("(pointer:coarse)").matches)navigator.share({url}).catch(()=>{});
     else navigator.clipboard?.writeText(url).then(()=>{s.textContent="Link copied"},()=>{s.textContent=url});return;}
-  if(!e.target.closest(".top,.info"))return;
+  if(!e.target.closest(".top,.info,.prev"))return;
   const on=!r.classList.contains("open");toggle(r,on);history.replaceState(null,"",on?"#"+r.id:location.pathname);
   if(on)r.scrollIntoView({block:"start"});
 });
