@@ -241,7 +241,7 @@ footer a:hover{color:var(--bg)}
 
 <footer><div class="wrap"><span>© 2026 SQUAD Productions</span><span>Cairo, Egypt</span></div></footer>
 <dialog id="player" aria-label="Work"><div class="dtop"><b></b><button class="x" aria-label="Close">×</button></div><div class="stage"></div><a class="out" target="_blank" rel="noopener">Open original</a></dialog>
-<script src="work.js"></script>
+<script src="work.js?v=1"></script>
 <script>
 (()=>{
 const WORK=window.SQUAD_WORK||[],esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -262,7 +262,7 @@ const rows=[...document.querySelectorAll(".row")],dlg=document.getElementById("p
 rows.forEach(r=>{
   const list=WORK.map((w,i)=>({...w,i})).filter(w=>w.service===r.id),p=panel(r);
   p.innerHTML=(list.length?`<div class="works">${list.map(w=>{const t=w.thumb||parse(w).thumb;
-    return `<button class="card" data-i="${w.i}"><span class="th">${t?`<img src="${esc(t)}" alt="" loading="lazy">`:`<span class="big bl">S</span>`}${parse(w).img?"":`<span class="play" aria-hidden="true">▶</span>`}</span><b>${esc(w.title)}</b><em>${esc(w.client)}</em></button>`}).join("")}</div>`
+    return `<button class="card" data-i="${w.i}"><span class="th">${t?`<img src="${esc(t)}" alt="" loading="lazy">`:`<span class="big bl">S</span>`}${w.photos||parse(w).img?"":`<span class="play" aria-hidden="true">▶</span>`}</span><b>${esc(w.title)}</b><em>${esc(w.client)}</em></button>`}).join("")}</div>`
     :`<p class="none">Want to see recent work? <a href="https://www.instagram.com/squad.mvmnt/">DM us for samples</a></p>`)
     +`<button class="share">Copy link to this work</button>`;
 });
