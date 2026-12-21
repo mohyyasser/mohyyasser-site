@@ -1,0 +1,251 @@
+"""Builds the static mohyyasser.com site into /home/user/mysite.
+Add a project = add an entry to PROJECTS and drop its photos in assets/img as <img>-NN.jpg."""
+import os, html
+
+import pathlib
+OUT = str(pathlib.Path(__file__).resolve().parent.parent)
+WA = 'https://wa.me/201018016072'
+WA_TXT = '010 180 160 72'
+IMG = OUT + '/assets/img/'
+
+PROJECTS = [
+  dict(slug='twin-house-hyde-park', img='twin', cat='villas', name='Twin House', place='Mountain View Hyde Park, New Cairo',
+       kind='Twin house (villa)', compound='Mountain View Hyde Park', year='2024', scope='Turnkey finishing',
+       ar='تشطيب متكامل لتوين هاوس في ماونتن فيو هايد بارك، من المحارة حتى آخر وحدة إضاءة: رخام، خشب، حمامات كاملة، وسلم رخام أسود.',
+       before=('twin-before-01', 'twin-05', 'The stair during works and finished in black marble.')),
+  dict(slug='apartment-new-cairo', img='apt1', cat='apartments', name='Residential Apartment', place='New Cairo',
+       kind='Apartment', compound='New Cairo', year='2026', scope='Interior design',
+       ar='تصميم داخلي لشقة سكنية في القاهرة الجديدة: رخام فاتح، خشب بإضاءة مخفية، ومكتبة بإطار أسود.'),
+  dict(slug='apartment-new-cairo-2', img='apt2', cat='apartments', name='Residential Apartment II', place='New Cairo',
+       kind='Apartment', compound='New Cairo', year='2026', scope='Interior design',
+       ar='تصميم داخلي هادئ بخطوط منحنية وأقواس، وحمام بإضاءة دافئة.'),
+  dict(slug='villa-el-alamein', img='villa', cat='villas', name='Residential Villa', place='El Alamein',
+       kind='Villa', compound='El Alamein', year='2022', scope='Exterior design',
+       ar='تصميم واجهات فيلا سكنية في العلمين: خطوط أفقية، خشب، ومظلات خرسانية.'),
+  dict(slug='swimming-pools', img='pools', cat='construction', name='Private swimming pools', place='Egypt',
+       kind='Swimming pools', compound='Private villas', year='', scope='Build and finishing',
+       ar='تنفيذ حمامات سباحة خاصة من الحفر والخرسانة حتى الموزاييك والتشطيب النهائي.'),
+  dict(slug='mosque', img='mosque', cat='construction', name='Mosque', place='Egypt',
+       kind='Mosque', compound='', year='', scope='Design and build',
+       ar='تصميم وتنفيذ مسجد: الواجهات والمئذنة والتشطيبات الداخلية.'),
+  dict(slug='anwaar-residence', img='anwaar', cat='construction', name='ANWAAR Residence', place='North Coast',
+       kind='Residential development', compound='North Coast', year='2026', scope='Real estate development concept',
+       ar='فكرة تطوير عقاري لمشروع سكني في الساحل الشمالي: الهوية، الموقع، والمباني.'),
+  dict(slug='coffee-shop-d5', img='cafe', cat='commercial', name='Coffee shop', place='D5, Cairo',
+       kind='Coffee shop', compound='D5, Cairo', year='2026', scope='Interior design',
+       ar='تصميم كافيه بلون واحد دافئ من الأرضية للسقف، ورفوف بإضاءة مخفية.'),
+  dict(slug='piramis-restaurant-budapest', img='resto', cat='commercial', name='Piramis restaurant', place='Budapest, Hungary',
+       kind='Restaurant', compound='Budapest, Hungary', year='2021', scope='Design and fit-out',
+       ar='تصميم وتنفيذ مطعم في بودابست، المجر.'),
+  dict(slug='barber-shop-kuala-lumpur', img='barber', cat='commercial', name='Barber shop', place='Kuala Lumpur, Malaysia',
+       kind='Barber shop', compound='Kuala Lumpur, Malaysia', year='2020', scope='Interior design',
+       ar='تصميم صالون حلاقة في كوالالمبور، ماليزيا.'),
+]
+CATS = [('all', 'All'), ('apartments', 'Apartments'), ('villas', 'Villas'), ('construction', 'Construction'), ('commercial', 'Commercial')]
+CAT_LABEL = dict(CATS)
+e = html.escape
+
+def imgs(p):
+    return sorted(f[:-4] for f in os.listdir(IMG) if f.startswith(p['img'] + '-') and f[len(p['img']) + 1:-4].isdigit())
+
+def meta(p):
+    one = dict(apartments='Apartment', villas='Villa', construction='Construction', commercial='Commercial')
+    return ' · '.join(x for x in [one[p['cat']], p['scope'], p['year']] if x)
+
+def page(title, desc, body, root, dark_header=False):
+    logo = 'logo-white.png' if dark_header else 'logo-dark.png'
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="https://mohyyasser.com/assets/img/hero.jpg">
+<link rel="icon" href="{root}assets/img/logo-dark.png">
+<link rel="stylesheet" href="{root}assets/style.css">
+</head>
+<body>
+<header class="top{' over' if dark_header else ''}">
+  <a href="{root}"><img src="{root}assets/img/{logo}" alt="Mohy Yasser Developments" class="logo"></a>
+  <nav>
+    <a href="{root}projects/">Projects</a><a href="{root}#services">Services</a><a href="{root}#about">About</a><a href="{root}#contact">Contact</a>
+    <a class="pill" href="{WA}">WhatsApp {WA_TXT}</a>
+  </nav>
+</header>
+{body}
+<footer>
+  <div class="wrap row">
+    <img src="{root}assets/img/logo-white.png" alt="Mohy Yasser Developments" class="logo">
+    <div class="row gap"><span>mohyyasser.com</span><a href="https://www.instagram.com/my_developments">Instagram @my_developments</a><a href="{WA}">+20 101 801 6072</a></div>
+  </div>
+</footer>
+<a class="wa-float" href="{WA}" aria-label="WhatsApp {WA_TXT}"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+</body>
+</html>
+'''
+
+def card(p, root):
+    cover = imgs(p)[0]
+    return f'''<a class="card" href="{root}projects/{p['slug']}/" data-cat="{p['cat']}">
+  <img src="{root}assets/img/{cover}.jpg" alt="{e(p['name'])}" loading="lazy">
+  <div class="mono">{e(meta(p))}</div>
+  <div class="ct">{e(p['name'])}</div>
+  <div class="cp">{e(p['place'])}</div>
+</a>'''
+
+def home():
+    feat = [PROJECTS[0], PROJECTS[1], PROJECTS[4]]
+    services = [('Interior design', 'تصميم داخلي ومخططات وصور 3D'), ('Turnkey finishing', 'تشطيب متكامل حتى التسليم'),
+                ('Construction', 'إنشاءات وحمامات سباحة'), ('Electrical and smart home', 'كهرباء وأنظمة ذكية KNX'),
+                ('HVAC and ventilation', 'تكييف وتهوية'), ('Single-item finishing', 'التشطيب المنفصل: كل بند لوحده')]
+    body = f'''
+<section class="hero">
+  <img src="assets/img/hero.jpg" alt="Finished dining hall, Twin House, Mountain View Hyde Park">
+  <div class="shade"></div>
+  <div class="wrap hero-in">
+    <div class="grow">
+      <h1>Design, finishing<br>and construction.</h1>
+      <p class="ar">تصميم وتشطيب وتنفيذ متكامل للشقق والفيلات، من الفكرة حتى التسليم.</p>
+    </div>
+    <div class="row gap">
+      <a class="btn light" href="projects/">See our projects</a>
+      <a class="btn line" href="{WA}">Talk to us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+<section class="wrap stats">
+  <div><b>10<sup class="blue">+</sup></b><span>projects in the portfolio</span></div>
+  <div><b>3<sup class="red">+</sup></b><span>countries: Egypt, Hungary, Malaysia</span></div>
+  <div><b>2020</b><span>first project delivered</span></div>
+  <div><b>A–Z</b><span>from the plan to the keys</span></div>
+</section>
+<section class="wrap sec">
+  <div class="row between">
+    <h2>Selected work</h2>
+    <div class="row gap8">
+      <a class="chip" href="projects/#apartments">Apartments</a><a class="chip" href="projects/#villas">Villas</a>
+      <a class="chip" href="projects/#construction">Construction</a><a class="chip on" href="projects/">All projects</a>
+    </div>
+  </div>
+  <div class="grid">{''.join(card(p, '') for p in feat)}</div>
+</section>
+<section id="services" class="dark">
+  <div class="wrap sec split">
+    <div class="grow1">
+      <h2>One team,<br>every trade.</h2>
+      <p class="ar">فريق واحد مسؤول عن كل مرحلة، وتقدر تاخد الخدمة كاملة أو بند واحد بس.</p>
+    </div>
+    <div class="svc">{''.join(f'<div><b>{a}</b><span class="ar">{b}</span></div>' for a, b in services)}</div>
+  </div>
+</section>
+<section id="about" class="wrap sec split center">
+  <img class="about-img" src="assets/img/twin-02.jpg" alt="Entrance, Twin House, Hyde Park">
+  <div class="grow1">
+    <div class="mono">About</div>
+    <h2>Mohy Yasser, architect.</h2>
+    <p>MY Developments designs and builds homes across New Cairo, the North Coast and beyond. Every project is drawn, priced and supervised by the same architect, so what you approve on paper is what you get on site.</p>
+    <p class="ar">نشتغل حالياً في ماونتن فيو هايد بارك، ماونتن فيو آي سيتي، وشاليا تاج سيتي. تقدر تزور مشاريعنا الحالية وتشوف الشغل بنفسك.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap row gap big">
+    <span class="mono">Compounds we work in</span><b>Mountain View Hyde Park</b><b>Mountain View iCity</b><b>Shalya, Taj City</b>
+  </div>
+</section>
+<section id="contact" class="wrap sec cta">
+  <h2 class="xl">Start your project.</h2>
+  <p class="ar">ابعتلنا المخطط على واتساب ونرجعلك بدراسة مبدئية.</p>
+  <a class="btn darkb" href="{WA}">WhatsApp {WA_TXT}</a>
+</section>'''
+    return page('Mohy Yasser Developments | Design, finishing and construction',
+                'Portfolio of MY Developments: apartments, villas and construction projects in New Cairo, the North Coast and beyond. WhatsApp 010 180 160 72.',
+                body, '', dark_header=True)
+
+def projects_page():
+    chips = ''.join(f'<button type="button" class="chip" data-f="{k}">{v} <span>{len(PROJECTS) if k == "all" else sum(p["cat"] == k for p in PROJECTS)}</span></button>' for k, v in CATS)
+    body = f'''
+<section class="wrap sec">
+  <h1>Projects</h1>
+  <p class="ar lead">كل مشاريعنا في مكان واحد، القديم والجديد. اختار النوع وافتح أي مشروع.</p>
+  <div class="row gap8 filters" role="group" aria-label="Filter projects">{chips}</div>
+  <div class="grid" id="list">{''.join(card(p, '../') for p in PROJECTS)}</div>
+</section>
+<section class="dark"><div class="wrap sec row between"><h2>Like what you see?</h2><a class="btn light" href="{WA}">WhatsApp {WA_TXT}</a></div></section>
+<script>
+{{
+  const chips = document.querySelectorAll('[data-f]'), cards = document.querySelectorAll('#list .card');
+  const show = (f) => {{
+    if (!chips.length || ![...chips].some(c => c.dataset.f === f)) f = 'all';
+    chips.forEach(c => {{ c.classList.toggle('on', c.dataset.f === f); c.setAttribute('aria-pressed', c.dataset.f === f); }});
+    cards.forEach(c => {{ c.hidden = f !== 'all' && c.dataset.cat !== f; }});
+  }};
+  chips.forEach(c => c.addEventListener('click', () => {{ history.replaceState(null, '', c.dataset.f === 'all' ? location.pathname : '#' + c.dataset.f); show(c.dataset.f); }}));
+  addEventListener('hashchange', () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+}}
+</script>'''
+    return page('Projects | Mohy Yasser Developments', 'All MY Developments projects: apartments, villas, construction and commercial.', body, '../')
+
+def project_page(i, p):
+    root = '../../'
+    ims = imgs(p)
+    nxt = PROJECTS[(i + 1) % len(PROJECTS)]
+    facts = [('Type', p['kind']), ('Location', p['compound'] or p['place']), ('Year', p['year']), ('Scope', p['scope'])]
+    facts = ''.join(f'<div><span class="mono">{a}</span><b>{e(b)}</b></div>' for a, b in facts if b)
+    ba = ''
+    gallery = [x for x in ims[1:]]
+    if p.get('before'):
+        b, a, cap = p['before']
+        ba = f'''
+<section class="wrap sec">
+  <div class="row between"><h2>Before and after</h2><p class="muted">{e(cap)} Drag to compare.</p></div>
+  <div class="ba" style="--p:50%">
+    <img src="{root}assets/img/{a}.jpg" alt="After">
+    <img class="b" src="{root}assets/img/{b}.jpg" alt="Before">
+    <span class="tag l">Before</span><span class="tag r">After</span><i></i>
+  </div>
+  <label class="mono" for="ba">Compare</label>
+  <input id="ba" type="range" min="0" max="100" value="50">
+</section>
+<script>{{const s=document.getElementById('ba'),b=document.querySelector('.ba');s.addEventListener('input',()=>b.style.setProperty('--p',s.value+'%'));}}</script>'''
+        extra = sorted(f[:-4] for f in os.listdir(IMG) if f.startswith(p['img'] + '-before-'))
+        gallery += [x for x in extra if x != b]
+    gal = ''.join(f'<a href="{root}assets/img/{x}.jpg"><img src="{root}assets/img/{x}.jpg" alt="{e(p["name"])}" loading="lazy"></a>' for x in gallery)
+    body = f'''
+<section class="wrap sec0">
+  <a class="mono" href="{root}projects/">← All projects</a>
+  <div class="row between end">
+    <h1>{e(p['name'])}<span class="sub">{e(p['place'])}</span></h1>
+    <p class="ar lead w">{e(p['ar'])}</p>
+  </div>
+  <img class="cover" src="{root}assets/img/{ims[0]}.jpg" alt="{e(p['name'])}">
+  <div class="facts">{facts}</div>
+</section>
+{ba}
+<section class="wrap sec">
+  <h2>Gallery</h2>
+  <div class="gal">{gal}</div>
+</section>
+<section class="dark"><div class="wrap sec row between">
+  <div><h2>Want this for your home?</h2><p class="ar">ابعتلنا اسم الكمبوند والمساحة على واتساب.</p></div>
+  <a class="btn light" href="{WA}">WhatsApp {WA_TXT}</a></div></section>
+<section class="wrap sec0 row between"><a href="{root}projects/"><b>← All projects</b></a><a href="{root}projects/{nxt['slug']}/"><b>Next: {e(nxt['name'])} →</b></a></section>'''
+    return page(f"{p['name']}, {p['place']} | Mohy Yasser Developments", f"{p['scope']} by MY Developments. {p['place']}.", body, root)
+
+def w(path, s):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, 'w', encoding='utf-8').write(s)
+
+w(OUT + '/index.html', home())
+w(OUT + '/projects/index.html', projects_page())
+for i, p in enumerate(PROJECTS):
+    w(f"{OUT}/projects/{p['slug']}/index.html", project_page(i, p))
+w(OUT + '/404.html', page('Page not found | Mohy Yasser Developments', 'Page not found', '<section class="wrap sec cta"><h1>Page not found.</h1><p><a class="btn darkb" href="/">Go to the home page</a></p></section>', '/'))
+w(OUT + '/CNAME', 'mohyyasser.com\n')
+w(OUT + '/robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://mohyyasser.com/sitemap.xml\n')
+urls = ['', 'projects/'] + [f"projects/{p['slug']}/" for p in PROJECTS]
+w(OUT + '/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://mohyyasser.com/{u}</loc></url>' for u in urls) + '</urlset>\n')
+print('built', len(PROJECTS), 'projects')
