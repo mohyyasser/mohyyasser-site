@@ -62,7 +62,7 @@ SEPARATE_ITEMS = ['تأسيس الكهرباء', 'تأسيس السباكة', '�
 VIDEOS = ['site-01', 'site-02', 'site-03', 'site-04']  # assets/video/<name>.mp4 + .jpg poster, newest first
 
 def videos_section(root):
-    v = ''.join(f'<video controls playsinline preload="none" poster="{root}assets/video/{n}.jpg"><source src="{root}assets/video/{n}.mp4" type="video/mp4"></video>' for n in VIDEOS)
+    v = ''.join(f'<video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="{root}assets/video/{n}.jpg"><source src="{root}assets/video/{n}.mp4" type="video/mp4"></video>' for n in VIDEOS)
     return f'''<section class="wrap sec" id="site">
   <div class="row between"><h2>Latest from site</h2><p class="ar" style="margin:0">لقطات من مواقع شغالين فيها دلوقتي.</p></div>
   <div class="vids">{v}</div>
