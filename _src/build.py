@@ -65,6 +65,15 @@ SERVICES = [
   ('19-mobjects', 'Furniture by Mobjects', 'فرش من Mobjects', 'Outdoor and furniture', 'فرش وقطع ديكور من Mobjects.'),
 ]
 SEPARATE_ITEMS = ['تأسيس الكهرباء', 'تأسيس السباكة', 'شفاطات وتهوية', 'العزل المائي والحراري', 'التدفئة', 'جبس بورد', 'دهانات', 'أرضيات', 'حمامات', 'إضاءة', 'Smart Home', 'تكييف', 'مطابخ', 'دريسنج', 'ألوميتال و UPVC']
+VIDEOS = ['site-01', 'site-02', 'site-03', 'site-04']  # assets/video/<name>.mp4 + .jpg poster, newest first
+
+def videos_section(root):
+    v = ''.join(f'<video controls playsinline preload="none" poster="{root}assets/video/{n}.jpg"><source src="{root}assets/video/{n}.mp4" type="video/mp4"></video>' for n in VIDEOS)
+    return f'''<section class="wrap sec" id="site">
+  <div class="row between"><h2>Latest from site</h2><p class="ar" style="margin:0">لقطات من مواقع شغالين فيها دلوقتي.</p></div>
+  <div class="vids">{v}</div>
+</section>'''
+
 CATS = [('all', 'All'), ('apartments', 'Apartments'), ('villas', 'Villas'), ('construction', 'Construction'), ('commercial', 'Commercial')]
 CAT_LABEL = dict(CATS)
 e = html.escape
@@ -196,6 +205,7 @@ def home():
   </div>
   <div class="grid">{''.join(card(p, '') for p in feat)}</div>
 </section>
+{videos_section('')}
 <section id="services" class="dark">
   <div class="wrap sec">
     <div class="row between">
@@ -239,6 +249,7 @@ def projects_page():
   <div class="row gap8 filters" role="group" aria-label="Filter projects">{chips}</div>
   <div class="grid" id="list">{''.join(card(p, '../') for p in PROJECTS)}</div>
 </section>
+{videos_section('../')}
 <section class="dark"><div class="wrap sec row between"><h2>Like what you see?</h2><a class="btn light" href="{WA}">WhatsApp {WA_TXT}</a></div></section>
 <script>
 {{
