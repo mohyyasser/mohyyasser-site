@@ -1,5 +1,5 @@
 /* SQUAD work list. Newest first. One line per piece of work:
-   service: "influencer" | "production" | "monthly" | "branding"
+   service: "influencer" | "interviews" | "production" | "monthly" | "branding"
    link:    YouTube, Instagram, TikTok, Vimeo, Google Drive video, or a direct .mp4 / image
    title, client: text on the card      thumb: cover image, e.g. "assets/work/name.jpg" (YouTube covers are automatic)
    wide: true for a horizontal video (YouTube and Vimeo are wide unless wide:false)
@@ -10,18 +10,18 @@
    Example: {service:"production", title:"Summer launch", client:"Brand", link:"https://youtu.be/XXXXXXXXXXX"},
 */
 window.SQUAD_WORK = [
-  {service:"influencer", brand:"Interviews & features for Identity Magazine", title:"Guess-the-face interview", stat:"11.3M views", link:"assets/work/interview-01-full.jpg", thumb:"assets/work/interview-01.jpg"},
-  {service:"influencer", brand:"Interviews & features for Identity Magazine", title:"Celebrity interview", stat:"9.3M views", link:"assets/work/interview-02-full.jpg", thumb:"assets/work/interview-02.jpg"},
-  {service:"influencer", brand:"Interviews & features for Identity Magazine", title:"Sit-down interview", stat:"6.1M views", link:"assets/work/interview-03-full.jpg", thumb:"assets/work/interview-03.jpg"},
-  {service:"influencer", brand:"Interviews & features for Identity Magazine", title:"Card game interview", stat:"5.6M views", link:"assets/work/interview-04-full.jpg", thumb:"assets/work/interview-04.jpg"},
-  {service:"influencer", brand:"Interviews & features for Identity Magazine", title:"Challenge interview", stat:"4.3M views", link:"assets/work/interview-05-full.jpg", thumb:"assets/work/interview-05.jpg"},
-  {service:"influencer", brand:"Interviews & features for Identity Magazine", title:"Guess-the-face interview", stat:"564K views", link:"assets/work/interview-06-full.jpg", thumb:"assets/work/interview-06.jpg"},
-  {service:"influencer", brand:"Interviews & features for Identity Magazine", title:"Quiz show feature", stat:"256K views", link:"assets/work/interview-07-full.jpg", thumb:"assets/work/interview-07.jpg"},
-  {service:"influencer", brand:"Interviews & features for Identity Magazine", title:"Sit-down interview", stat:"209K views", link:"assets/work/interview-08-full.jpg", thumb:"assets/work/interview-08.jpg"},
-  {service:"influencer", brand:"Interviews & features for Identity Magazine", title:"On-location feature", stat:"52.6K views", link:"assets/work/interview-09-full.jpg", thumb:"assets/work/interview-09.jpg"},
+  {service:"interviews", brand:"From Mohy Yasser's time at Identity Magazine", title:"Guess-the-face interview", stat:"11.3M views", link:"assets/work/interview-01-full.jpg", thumb:"assets/work/interview-01.jpg"},
+  {service:"interviews", brand:"From Mohy Yasser's time at Identity Magazine", title:"Celebrity interview", stat:"9.3M views", link:"assets/work/interview-02-full.jpg", thumb:"assets/work/interview-02.jpg"},
+  {service:"interviews", brand:"From Mohy Yasser's time at Identity Magazine", title:"Sit-down interview", stat:"6.1M views", link:"assets/work/interview-03-full.jpg", thumb:"assets/work/interview-03.jpg"},
+  {service:"interviews", brand:"From Mohy Yasser's time at Identity Magazine", title:"Card game interview", stat:"5.6M views", link:"assets/work/interview-04-full.jpg", thumb:"assets/work/interview-04.jpg"},
+  {service:"interviews", brand:"From Mohy Yasser's time at Identity Magazine", title:"Challenge interview", stat:"4.3M views", link:"assets/work/interview-05-full.jpg", thumb:"assets/work/interview-05.jpg"},
+  {service:"interviews", brand:"From Mohy Yasser's time at Identity Magazine", title:"Guess-the-face interview", stat:"564K views", link:"assets/work/interview-06-full.jpg", thumb:"assets/work/interview-06.jpg"},
+  {service:"interviews", brand:"From Mohy Yasser's time at Identity Magazine", title:"Quiz show feature", stat:"256K views", link:"assets/work/interview-07-full.jpg", thumb:"assets/work/interview-07.jpg"},
+  {service:"interviews", brand:"From Mohy Yasser's time at Identity Magazine", title:"Sit-down interview", stat:"209K views", link:"assets/work/interview-08-full.jpg", thumb:"assets/work/interview-08.jpg"},
+  {service:"interviews", brand:"From Mohy Yasser's time at Identity Magazine", title:"On-location feature", stat:"52.6K views", link:"assets/work/interview-09-full.jpg", thumb:"assets/work/interview-09.jpg"},
   {service:"monthly", title:"Social media management", client:"Mr. Home", link:"assets/work/feed-mrhome-full.jpg", thumb:"assets/work/feed-mrhome.jpg", strip:1, stripThumb:["assets/work/post-mrhome-1.jpg","assets/work/post-mrhome-2.jpg"]},
   {service:"monthly", title:"Social media management", client:"Bella Cucina", link:"assets/work/feed-bella-full.jpg", thumb:"assets/work/feed-bella.jpg", strip:2, stripThumb:["assets/work/post-bella-1.jpg","assets/work/post-bella-2.jpg"]},
-  {service:"monthly", title:"Moderation & optimization", client:"Identity Magazine", link:"assets/work/feed-identity-full.jpg", thumb:"assets/work/feed-identity.jpg", strip:5},
+  {service:"monthly", title:"Moderation & optimization", client:"Mohy's time at Identity Magazine", link:"assets/work/feed-identity-full.jpg", thumb:"assets/work/feed-identity.jpg", strip:5},
   {service:"monthly", brand:"Strategy & content plans", title:"Saudi market study", link:"assets/work/plan-saudi.jpg", wide:true, strip:6},
   {service:"monthly", brand:"Strategy & content plans", title:"Furniture market size", link:"assets/work/plan-market.jpg", wide:true},
   {service:"monthly", brand:"Strategy & content plans", title:"Social media usage in Saudi Arabia", link:"assets/work/plan-social.jpg", wide:true},
