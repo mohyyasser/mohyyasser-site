@@ -334,6 +334,7 @@ dlg.querySelector(".x").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener("close",()=>{stage.innerHTML="";document.body.style.overflow=""});
 addEventListener("hashchange",fromHash);fromHash();
+if(location.hash){let moved=false;["wheel","touchstart","keydown","pointerdown"].forEach(t=>addEventListener(t,()=>{moved=true},{once:true,passive:true}));document.fonts?.ready.then(()=>{if(!moved)fromHash()});}
 })();
 </script>
 </body>
