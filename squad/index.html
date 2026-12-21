@@ -57,13 +57,49 @@ section.sec{padding:96px 0;border-bottom:1px solid var(--line)}
 .head h2{font-size:clamp(38px,5.4vw,60px);line-height:1;font-weight:700;letter-spacing:-.04em}
 .head p{max-width:420px;color:var(--mute);font-size:15px}
 .num{color:var(--red);font-size:12px;font-weight:700;letter-spacing:.06em}
-.svc{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line)}
-.svc>div{padding:28px 26px 32px;border-right:1.5px solid var(--line)}
-.svc>div:last-child{border-right:0}
-.svc h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:40px 0 12px}
-.svc p{color:var(--mute);font-size:15px;margin-bottom:16px}
-.svc ul{list-style:none;font-size:14.5px}
-.svc li{padding:10px 0;border-top:1px solid #c9c2b5}
+.svc{border-top:1.5px solid var(--line)}
+.row{border-bottom:1.5px solid var(--line);scroll-margin-top:64px;transition:background .25s,color .25s}
+.row h3{font:inherit}
+.row .top{display:grid;grid-template-columns:56px 1fr auto;column-gap:20px;align-items:center;width:100%;padding:52px 28px 20px;font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer}
+.row .name{font-size:clamp(40px,7.6vw,92px);line-height:.98;font-weight:700;letter-spacing:-.045em}
+.row .num{align-self:start;padding-top:12px}
+.row .plus{width:64px;height:64px;border:1.5px solid currentColor;border-radius:50%;position:relative;flex:none;transition:.25s}
+.row .plus:before,.row .plus:after{content:"";position:absolute;left:50%;top:50%;width:22px;height:2px;margin:-1px 0 0 -11px;background:currentColor;transition:transform .25s}
+.row .plus:after{transform:rotate(90deg)}
+.row.open .plus:after{transform:none}
+.row .info{padding:0 28px 48px 104px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;cursor:pointer}
+.row .info p{max-width:520px;font-size:18px;color:var(--mute)}
+.row .info small{display:block;font-size:14px;margin-top:10px}
+.row .see{font-weight:600;font-size:15px;white-space:nowrap;border-bottom:1.5px solid currentColor;padding-bottom:3px}
+@media (hover:hover){.row:not(.open):hover{background:var(--ink);color:var(--bg)}.row:not(.open):hover .info p{color:#cfc9bd}.row:not(.open):hover .plus{background:var(--red);border-color:var(--red);color:#fff}}
+.row.open{background:var(--ink);color:var(--bg)}
+.row.open .info p{color:#cfc9bd}
+.row .num,.row.open .num{color:var(--red)}
+.row.open .num,.row:hover .num{color:#ff5a4f}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.panel{padding:0 28px 48px}
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 16px}
+.card{display:block;width:100%;font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer}
+.th{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#2a2826}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .th img{transform:scale(1.04)}
+.th .big{position:absolute;left:16px;bottom:12px;font-size:64px;line-height:1;opacity:.25}
+.th .play{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px}
+.card b{display:block;font-size:17px;font-weight:600;line-height:1.25;margin-top:12px}
+.card em{font-style:normal;font-size:14px;color:#aaa396}
+.none{font-size:18px;color:#cfc9bd}.none a{border-bottom:1.5px solid var(--red);color:var(--bg)}
+.share{margin-top:32px;font:600 14px "Inter Tight",system-ui,sans-serif;color:inherit;background:none;border:1.5px solid currentColor;padding:12px 18px;cursor:pointer}
+/* player */
+dialog{margin:auto;padding:0;border:0;background:var(--ink);color:var(--bg);width:min(1040px,94vw);max-width:none;max-height:94dvh;overflow:auto}
+dialog.tall{width:min(440px,94vw)}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 12px 12px 18px}
+.dtop b{font-weight:600;font-size:16px}
+.x{width:44px;height:44px;flex:none;font-size:24px;line-height:1;color:inherit;background:none;border:0;cursor:pointer}
+.stage iframe,.stage video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.tall .stage iframe,.tall .stage video{aspect-ratio:auto;height:min(74dvh,780px)}
+.stage img{display:block;width:100%;height:auto}
+.out{display:inline-block;padding:14px 18px 18px;font-size:14px;color:#cfc9bd;text-decoration:underline}
 .tiers{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--line)}
 .tiers>div{padding:28px 24px 32px;border-right:1.5px solid var(--line)}
 .tiers>div:last-child{border-right:0}
@@ -100,9 +136,16 @@ footer a:hover{color:var(--bg)}
   .hero{padding:60px 0 44px}.hero p{font-size:17px}
   section.sec{padding:68px 0}
   .head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:32px}
-  .svc,.pkg{grid-template-columns:1fr}
-  .svc>div{border-right:0;border-bottom:1.5px solid var(--line)}.svc>div:last-child{border-bottom:0}
-  .svc h3{margin-top:22px}
+  .pkg{grid-template-columns:1fr}
+  .row{margin:0 -24px}
+  .row .top{grid-template-columns:1fr auto;padding:36px 24px 16px;row-gap:12px}
+  .row .num{grid-column:1/-1;padding:0}
+  .row .name{font-size:clamp(40px,12.5vw,72px)}
+  .row .plus{width:48px;height:48px}
+  .row .info{padding:0 24px 36px;flex-direction:column;align-items:flex-start;gap:20px}
+  .row .info p{font-size:17px}
+  .panel{padding:0 24px 40px}
+  .works{grid-template-columns:1fr 1fr;gap:22px 12px}
   .tiers{grid-template-columns:1fr 1fr}
   .tiers>div:nth-child(2){border-right:0}
   .tiers>div:nth-child(-n+2){border-bottom:1.5px solid var(--line)}
@@ -144,14 +187,23 @@ footer a:hover{color:var(--bg)}
 
 <section class="sec" id="services">
   <div class="wrap">
-    <div class="head"><h2>What we do</h2><p>One team from the first creator shortlist to the final export. No hand-offs, no five agencies on one campaign.</p></div>
+    <div class="head"><h2>What we do</h2><p>One team from the first creator shortlist to the final export. No hand-offs, no five agencies on one campaign. Tap a service to see the work.</p></div>
     <div class="svc">
-      <div><div class="num">01</div><h3>Influencer campaigns</h3><p>Strategy, creator sourcing and the deal itself. We match your brand to creators whose audience actually buys.</p>
-        <ul><li>Creator sourcing &amp; tiering</li><li>Rates &amp; negotiation</li><li>Briefs &amp; approvals</li><li>Reporting</li></ul></div>
-      <div><div class="num">02</div><h3>Content production</h3><p>Our own crew shoots and edits, so the content looks like your brand, not like a random post.</p>
-        <ul><li>Shoots on location</li><li>UGC-style ads</li><li>Reels &amp; short-form edits</li><li>Brand videos</li></ul></div>
-      <div><div class="num">03</div><h3>Monthly content</h3><p>For brands that need to show up every week. We plan, produce and deliver a full month of posts.</p>
-        <ul><li>Content calendar</li><li>Carousels</li><li>Reels</li><li>Delivered ready to post</li></ul></div>
+      <div class="row" id="influencer">
+        <h3><button class="top" aria-expanded="false" aria-controls="influencer-work"><span class="num">01</span><span class="name">Influencer campaigns</span><span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="info"><p>Strategy, creator sourcing and the deal itself. We match your brand to creators whose audience actually buys.<small>Creator sourcing &amp; tiering · Rates &amp; negotiation · Briefs &amp; approvals · Reporting</small></p><span class="see">See the work</span></div>
+        <div class="panel" id="influencer-work" hidden></div>
+      </div>
+      <div class="row" id="production">
+        <h3><button class="top" aria-expanded="false" aria-controls="production-work"><span class="num">02</span><span class="name">Content production</span><span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="info"><p>Our own crew shoots and edits, so the content looks like your brand, not like a random post.<small>Shoots on location · UGC-style ads · Reels &amp; short-form edits · Brand videos</small></p><span class="see">See the work</span></div>
+        <div class="panel" id="production-work" hidden></div>
+      </div>
+      <div class="row" id="monthly">
+        <h3><button class="top" aria-expanded="false" aria-controls="monthly-work"><span class="num">03</span><span class="name">Monthly content</span><span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="info"><p>For brands that need to show up every week. We plan, produce and deliver a full month of posts.<small>Content calendar · Carousels · Reels · Delivered ready to post</small></p><span class="see">See the work</span></div>
+        <div class="panel" id="monthly-work" hidden></div>
+      </div>
     </div>
   </div>
 </section>
@@ -205,5 +257,56 @@ footer a:hover{color:var(--bg)}
 </main>
 
 <footer><div class="wrap"><span>© 2026 SQUAD Productions</span><span>Cairo, Egypt</span></div></footer>
+<dialog id="player" aria-label="Work"><div class="dtop"><b></b><button class="x" aria-label="Close">×</button></div><div class="stage"></div><a class="out" target="_blank" rel="noopener">Open original</a></dialog>
+<script src="work.js"></script>
+<script>
+(()=>{
+const WORK=window.SQUAD_WORK||[],esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+// Turn a pasted link into something playable
+function parse(w){
+  const u=w.link||"";let m;
+  if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1`,thumb:`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`,wide:!/shorts\//.test(u)};
+  if(m=u.match(/instagram\.com\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]+)/))return{src:`https://www.instagram.com/${m[1]==="p"?"p":"reel"}/${m[2]}/embed/`};
+  if(m=u.match(/tiktok\.com\/.*\/video\/(\d+)/))return{src:`https://www.tiktok.com/player/v1/${m[1]}?autoplay=1`};
+  if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return{src:`https://player.vimeo.com/video/${m[1]}?autoplay=1`,wide:true};
+  if(m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/))return{src:`https://drive.google.com/file/d/${m[1]}/preview`};
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(u))return{video:u};
+  if(/\.(jpe?g|png|webp)(\?|$)/i.test(u))return{img:u,thumb:u};
+  return{};
+}
+const rows=[...document.querySelectorAll(".row")],dlg=document.getElementById("player"),stage=dlg.querySelector(".stage");
+rows.forEach(r=>{
+  const list=WORK.map((w,i)=>({...w,i})).filter(w=>w.service===r.id),p=r.querySelector(".panel");
+  p.innerHTML=(list.length?`<div class="works">${list.map(w=>{const t=w.thumb||parse(w).thumb;
+    return `<button class="card" data-i="${w.i}"><span class="th">${t?`<img src="${esc(t)}" alt="" loading="lazy">`:`<span class="big bl">S</span>`}${parse(w).img?"":`<span class="play" aria-hidden="true">▶</span>`}</span><b>${esc(w.title)}</b><em>${esc(w.client)}</em></button>`}).join("")}</div>`
+    :`<p class="none">Want to see recent work? <a href="https://www.instagram.com/squad.mvmnt/">DM us for samples</a></p>`)
+    +`<button class="share">Copy link to this work</button>`;
+});
+function toggle(r,on){rows.forEach(x=>{const o=x===r&&on;x.classList.toggle("open",o);x.querySelector(".panel").hidden=!o;x.querySelector(".top").setAttribute("aria-expanded",o);x.querySelector(".see").textContent=o?"Close":"See the work"});}
+function fromHash(){const r=rows.find(x=>"#"+x.id===location.hash);if(r){toggle(r,true);r.scrollIntoView();}}
+function play(w){
+  const v=parse(w);if(!v.src&&!v.video&&!v.img){window.open(w.link,"_blank","noopener");return;}
+  dlg.classList.toggle("tall",!(w.wide??v.wide??false)&&!v.img);
+  dlg.querySelector("b").textContent=[w.title,w.client].filter(Boolean).join(" · ");dlg.querySelector(".out").href=w.link;
+  stage.innerHTML=v.src?`<iframe src="${esc(v.src)}" title="${esc(w.title)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`:v.video?`<video src="${esc(v.video)}" controls autoplay playsinline></video>`:`<img src="${esc(v.img)}" alt="${esc(w.title)}">`;
+  dlg.showModal();document.body.style.overflow="hidden";
+}
+document.querySelector(".svc").addEventListener("click",e=>{
+  const r=e.target.closest(".row");if(!r)return;
+  const c=e.target.closest(".card"),s=e.target.closest(".share");
+  if(c)return play(WORK[+c.dataset.i]);
+  if(s){const url=location.origin+location.pathname+"#"+r.id;
+    if(navigator.share&&matchMedia("(pointer:coarse)").matches)navigator.share({url}).catch(()=>{});
+    else navigator.clipboard?.writeText(url).then(()=>{s.textContent="Link copied"},()=>{s.textContent=url});return;}
+  if(!e.target.closest(".top,.info"))return;
+  const on=!r.classList.contains("open");toggle(r,on);history.replaceState(null,"",on?"#"+r.id:location.pathname);
+  if(on)r.scrollIntoView({block:"start"});
+});
+dlg.querySelector(".x").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",()=>{stage.innerHTML="";document.body.style.overflow=""});
+addEventListener("hashchange",fromHash);fromHash();
+})();
+</script>
 </body>
 </html>
