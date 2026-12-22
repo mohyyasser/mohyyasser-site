@@ -287,8 +287,8 @@ footer a:hover{color:var(--bg)}
 
 <footer><div class="wrap"><span>© 2026 SQUAD Productions</span><span>Cairo, Egypt</span></div></footer>
 <dialog id="player" aria-label="Work"><div class="dtop"><b></b><button class="x" aria-label="Close">×</button></div><div class="stage"></div><a class="out" target="_blank" rel="noopener">Open original</a></dialog>
-<script src="work.js?v=14"></script>
-<script src="ar.js?v=2"></script>
+<script src="work.js?v=15"></script>
+<script src="ar.js?v=3"></script>
 <script>
 (()=>{
 const WORK=window.SQUAD_WORK||[],esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -312,7 +312,7 @@ rows.forEach(r=>{
   const card=w=>`<button class="card${w.brand&&w.wide?" w":""}" data-i="${w.i}"><span class="th">${cover(w)?`<img src="${esc(cover(w))}" alt="" loading="lazy">`:`<span class="big bl">S</span>`}${w.photos||parse(w).img?"":`<span class="play" aria-hidden="true">▶</span>`}${w.stat?`<i class="stat">${esc(w.stat)}</i>`:""}</span><b>${esc(w.title)}</b>${w.brand?(w.cap?`<em>${esc(w.cap)}</em>`:""):`<em>${esc(w.client)}</em>`}</button>`;
   const solo=list.filter(w=>!w.brand),brands=[...new Set(list.map(w=>w.brand).filter(Boolean))];
   p.innerHTML=(solo.length?`<div class="works">${solo.map(card).join("")}</div>`:"")
-    +brands.map(n=>`<div class="brand"><h4>${esc(n)}</h4><div class="mosaic${(g=>g.every(w=>w.wide)?" land":g.some(w=>w.wide)?" mix":g.length%3===2?" two":"")(list.filter(w=>w.brand===n))}${list.some(w=>w.brand===n&&w.cap)?" caps":""}">${list.filter(w=>w.brand===n).map(card).join("")}</div></div>`).join("")
+    +brands.map(n=>`<div class="brand">${list.some(w=>w.brand===n&&w.untitled)?"":`<h4>${esc(n)}</h4>`}<div class="mosaic${(g=>g.every(w=>w.wide)?" land":g.some(w=>w.wide)?" mix":g.length%3===2?" two":"")(list.filter(w=>w.brand===n))}${list.some(w=>w.brand===n&&w.cap)?" caps":""}">${list.filter(w=>w.brand===n).map(card).join("")}</div></div>`).join("")
     +(list.length?"":`<p class="none">Want to see recent work? <a href="https://www.instagram.com/squad.mvmnt/">DM us for samples</a></p>`)
     +`<button class="share">Copy link to this work</button>`;
   // Preview strip, visible while the service is closed

@@ -5,6 +5,7 @@
    wide: true for a horizontal video (YouTube and Vimeo are wide unless wide:false)
    photos: true for a photo post (no play icon)
    brand: name of a brand; all its pieces open together as one tight grid, 3 per row
+   untitled: true hides the brand name above its grid
    strip: 1-6 picks which pieces show in the preview while the service is closed (stripThumb: a taller crop for it, or a list of crops)
    stat: short number shown on the picture, e.g. "9.3M views"
    cap: line shown under the picture inside a brand grid
@@ -36,14 +37,14 @@ window.SQUAD_WORK = [
   {service:"monthly", title:"Social media management", client:"Mr. Home", link:"assets/work/feed-mrhome-full.jpg", thumb:"assets/work/feed-mrhome.jpg", strip:1, stripThumb:["assets/work/post-mrhome-1.jpg","assets/work/post-mrhome-2.jpg"]},
   {service:"monthly", title:"Social media management", client:"Bella Cucina", link:"assets/work/feed-bella-full.jpg", thumb:"assets/work/feed-bella.jpg", strip:2, stripThumb:["assets/work/post-bella-1.jpg","assets/work/post-bella-2.jpg"]},
   {service:"monthly", title:"Moderation & optimization", client:"Mohy's time at Identity Magazine", link:"assets/work/feed-identity-full.jpg", thumb:"assets/work/feed-identity.jpg", strip:5},
-  {service:"monthly", brand:"N.LAM social videos", title:"Outside N.LAM", link:"assets/work/nlam-front-full.jpg", thumb:"assets/work/nlam-front.jpg"},
-  {service:"monthly", brand:"N.LAM social videos", title:"Logo wall", link:"assets/work/nlam-wall-full.jpg", thumb:"assets/work/nlam-wall.jpg", strip:2.5},
-  {service:"monthly", brand:"N.LAM social videos", title:"Water resistance", link:"assets/work/nlam-board-full.jpg", thumb:"assets/work/nlam-board.jpg"},
-  {service:"monthly", brand:"N.LAM social videos", title:"Presenter", link:"assets/work/nlam-talk-full.jpg", thumb:"assets/work/nlam-talk.jpg"},
-  {service:"monthly", brand:"N.LAM social videos", title:"Panel sizes", link:"assets/work/nlam-size-full.jpg", thumb:"assets/work/nlam-size.jpg"},
-  {service:"monthly", brand:"N.LAM social videos", title:"Panel colors", link:"assets/work/nlam-walk-full.jpg", thumb:"assets/work/nlam-walk.jpg"},
-  {service:"monthly", brand:"N.LAM social videos", title:"Color range", link:"assets/work/nlam-colors-full.jpg", thumb:"assets/work/nlam-colors.jpg"},
-  {service:"monthly", brand:"N.LAM social videos", title:"Showroom", link:"assets/work/nlam-showroom-full.jpg", thumb:"assets/work/nlam-showroom.jpg"},
+  {service:"monthly", brand:"N.LAM social videos", untitled:true, title:"Outside N.LAM", link:"assets/work/nlam-front-full.jpg", thumb:"assets/work/nlam-front.jpg"},
+  {service:"monthly", brand:"N.LAM social videos", untitled:true, title:"Logo wall", link:"assets/work/nlam-wall-full.jpg", thumb:"assets/work/nlam-wall.jpg", strip:2.5},
+  {service:"monthly", brand:"N.LAM social videos", untitled:true, title:"Water resistance", link:"assets/work/nlam-board-full.jpg", thumb:"assets/work/nlam-board.jpg"},
+  {service:"monthly", brand:"N.LAM social videos", untitled:true, title:"Presenter", link:"assets/work/nlam-talk-full.jpg", thumb:"assets/work/nlam-talk.jpg"},
+  {service:"monthly", brand:"N.LAM social videos", untitled:true, title:"Panel sizes", link:"assets/work/nlam-size-full.jpg", thumb:"assets/work/nlam-size.jpg"},
+  {service:"monthly", brand:"N.LAM social videos", untitled:true, title:"Panel colors", link:"assets/work/nlam-walk-full.jpg", thumb:"assets/work/nlam-walk.jpg"},
+  {service:"monthly", brand:"N.LAM social videos", untitled:true, title:"Color range", link:"assets/work/nlam-colors-full.jpg", thumb:"assets/work/nlam-colors.jpg"},
+  {service:"monthly", brand:"N.LAM social videos", untitled:true, title:"Showroom", link:"assets/work/nlam-showroom-full.jpg", thumb:"assets/work/nlam-showroom.jpg"},
   {service:"monthly", brand:"Kitchen & interior videos", title:"Kitchen island", link:"assets/work/kitchen-island-full.jpg", thumb:"assets/work/kitchen-island.jpg"},
   {service:"monthly", brand:"Kitchen & interior videos", title:"At home", link:"assets/work/home-couple-full.jpg", thumb:"assets/work/home-couple.jpg"},
   {service:"monthly", brand:"Kitchen & interior videos", title:"Dark wood kitchen", link:"assets/work/home-kitchen-full.jpg", thumb:"assets/work/home-kitchen.jpg"},
@@ -107,6 +108,18 @@ window.SQUAD_WORK = [
   {service:"production", brand:"Vape campaign", title:"Explore various types of flavours", link:"assets/work/vape-types.jpg", thumb:"assets/work/vape-types.jpg", wide:true},
   {service:"production", brand:"Vape campaign", title:"Anywhere, anytime", link:"assets/work/vape-anywhere.jpg", thumb:"assets/work/vape-anywhere.jpg", wide:true},
   {service:"production", brand:"Vape campaign", title:"Dive in the thrill", link:"assets/work/vape-thrill.jpg", thumb:"assets/work/vape-thrill.jpg", wide:true},
+  {service:"branding", brand:"MOBJECTS", title:"Logo animation", link:"https://www.instagram.com/reel/DgXIHpko_88/", thumb:"assets/work/mobjects-logo.jpg", strip:2.5},
+  {service:"branding", brand:"MOBJECTS", title:"SIWA floor sofa", link:"https://www.instagram.com/p/DhIFmxZCMzX/", thumb:"assets/work/mobjects-siwa.jpg", strip:1.5, photos:true},
+  {service:"branding", brand:"MOBJECTS", title:"The whole collection", link:"https://www.instagram.com/p/Dgj1E-eCHEU/", thumb:"assets/work/mobjects-collection.jpg", photos:true},
+  {service:"branding", brand:"MOBJECTS", title:"GHAZL modular sofa", link:"https://www.instagram.com/p/DhM_xQ3CHik/", thumb:"assets/work/mobjects-ghazl.jpg", photos:true},
+  {service:"branding", brand:"MOBJECTS", title:"Chairs with a personality", link:"https://www.instagram.com/p/Dgr96bFiJrF/", thumb:"assets/work/mobjects-chairs.jpg", photos:true},
+  {service:"branding", brand:"MOBJECTS", title:"KHAN sideboard", link:"https://www.instagram.com/p/Dgnc2MbiKRQ/", thumb:"assets/work/mobjects-khan.jpg", photos:true},
+  {service:"branding", brand:"MOBJECTS", title:"YOKI sofa reel", link:"https://www.instagram.com/reel/Dg0HrJBiMnl/", thumb:"assets/work/mobjects-yoki.jpg"},
+  {service:"branding", brand:"MOBJECTS", title:"The bouclé edit", link:"https://www.instagram.com/p/DhP20coiCSe/", thumb:"assets/work/mobjects-boucle.jpg", photos:true},
+  {service:"branding", brand:"MOBJECTS", title:"DALAL lounge chair", link:"https://www.instagram.com/p/Dgdd4e3Ak9x/", thumb:"assets/work/mobjects-dalal.jpg", photos:true},
+  {service:"branding", brand:"MOBJECTS", title:"RAYE2 lounge chair", link:"https://www.instagram.com/p/DgirzCWCOzs/", thumb:"assets/work/mobjects-raye2.jpg", photos:true},
+  {service:"branding", brand:"MOBJECTS", title:"HALO dining chair", link:"https://www.instagram.com/p/DgdbhgzgixM/", thumb:"assets/work/mobjects-halo.jpg", photos:true},
+  {service:"branding", brand:"MOBJECTS", title:"New in storage", link:"https://www.instagram.com/p/Dgk7iVsCCeg/", thumb:"assets/work/mobjects-shelves.jpg", photos:true},
   {service:"branding", brand:"SQUAD Apparels", title:"The Last Supper campaign, left", link:"https://www.instagram.com/p/DSGNISziJfH/", thumb:"assets/work/apparels-supper-1.jpg", photos:true},
   {service:"branding", brand:"SQUAD Apparels", title:"The Last Supper campaign, centre", link:"https://www.instagram.com/p/DSGNEiYiFb8/", thumb:"assets/work/apparels-supper-2.jpg", strip:1, photos:true},
   {service:"branding", brand:"SQUAD Apparels", title:"The Last Supper campaign, right", link:"https://www.instagram.com/p/DSGNC31CKXw/", thumb:"assets/work/apparels-supper-3.jpg", photos:true},
