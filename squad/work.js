@@ -74,6 +74,8 @@ window.SQUAD_WORK = [
   {service:"production", title:"Showreel", client:"SQUAD Productions", link:"https://www.instagram.com/reel/DfULxiOtfm8/", thumb:"assets/work/ai-film.jpg", strip:0.5},
   {service:"production", title:"TV series production", client:"YouSat Original Series", link:"https://www.instagram.com/p/CNNjoiKnHzw/", thumb:"assets/work/yousat-series.jpg", photos:true, strip:1.2},
   {service:"production", title:"Fashion film, edit and color", client:"Nesreen Tafesh x Elle Arabia", link:"https://www.instagram.com/p/CIfrZHXhaa2/", thumb:"assets/work/elle-arabia.jpg", strip:0.55},
+  {service:"production", title:"Documentary", client:"AKTI by Zahra, Morshedy Group", link:"https://www.instagram.com/reel/DRkMabOjI1g/", thumb:"assets/work/akti-documentary.jpg"},
+  {service:"production", title:"42 years brand film", client:"Morshedy Group", link:"https://www.instagram.com/reel/DR-ELgtDGh5/", thumb:"assets/work/morshedy-42-years.jpg"},
   {service:"production", title:"Brand video", client:"KidZania x AKTI by Zahra", link:"https://www.instagram.com/reel/Da5jyE8ArBo/", thumb:"assets/work/kidzania-akti.jpg", strip:2},
   {service:"production", title:"KidZania announcement", client:"AKTI by Zahra, Morshedy Group", link:"https://www.instagram.com/reel/Da28xvAMutY/", thumb:"assets/work/akti-kidzania-2.jpg"},
   {service:"production", title:"App launch video", client:"Morshedy Group", link:"https://www.instagram.com/reel/DVZViJIjLoB/", thumb:"assets/work/morshedy-app.jpg"},
