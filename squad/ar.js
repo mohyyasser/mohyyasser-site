@@ -3,7 +3,8 @@
 window.SQUAD_AR={
 "Our work":"شغلنا","About":"عن سكواد","Book us":"احجز معانا","Book us →":"احجز معانا ←",
 "We take care of your production needs.":"كل احتياجات الإنتاج علينا.",
-"Video":"فيديو","Editing":"مونتاج","Weddings":"أفراح","Events":"إيفنتات","Music":"موسيقى",
+"Video":"فيديو","Editing":"مونتاج","Weddings":"أفراح","Events":"إيفنتات","Music":"موسيقى","Campaigns":"حملات",
+"Film production":"إنتاج أفلام","Documentary film production":"إنتاج أفلام وثائقية","AI films and videos":"أفلام وفيديوهات AI","Social media creative ads":"إعلانات سوشيال ميديا إبداعية","Wedding films":"أفلام أفراح","Events video and editing":"تصوير ومونتاج إيفنتات",
 "What we do":"بنعمل إيه",
 "One team from the first creator shortlist to the final export. No hand-offs, no five agencies on one campaign. Tap a service to see the work.":"فريق واحد معاك من أول الفكرة لحد التسليم. دوس على أي خدمة وشوف شغلنا فيها.",
 "See the work":"شوف الشغل","Close":"إغلاق","Copy link to this work":"انسخ لينك الشغل ده","Link copied":"اللينك اتنسخ","Open original":"افتح الأصل",
@@ -43,7 +44,7 @@ window.SQUAD_AR={
 "What do you need?":"محتاج إيه؟",
 "Pick a service and a WhatsApp message opens, ready to fill in. We reply with ideas and a price.":"اختار الخدمة وهتفتحلك رسالة واتساب جاهزة تملاها. هنرد عليك بأفكار وسعر.",
 "The full day on film, plus short clips made for sharing.":"اليوم كله متصور، ومعاه فيديوهات قصيرة تشاركها.",
-"Wedding film":"فيلم الفرح","Highlights":"هايلايتس","Reels":"ريلز","Book your wedding →":"احجز فرحك ←",
+"Highlights":"هايلايتس","Reels":"ريلز","Book your wedding →":"احجز فرحك ←",
 "We cover launches, openings and parties, and turn them into content.":"بنصور حفلات الإطلاق والافتتاحات والحفلات ونحولها لمحتوى.",
 "Launches":"حفلات إطلاق","Openings":"افتتاحات","Parties":"حفلات","Photo and video":"صور وفيديو","Book your event →":"احجز الإيفنت ←","See examples":"شوف أمثلة",
 "Video production":"إنتاج الفيديو","From the idea to the final cut, with our own crew.":"من الفكرة لحد النسخة النهائية، بفريقنا.",
