@@ -258,7 +258,7 @@ def card(p, root):
 </a>'''
 
 def home():
-    feat = PROJECTS[:3]  # Selected work: the three newest
+    feat = PROJECTS[:6]  # Selected work: the six newest, two rows of three
     body = f'''
 <section class="hero">
   <div class="hero-grid">{''.join(f'<div><img src="assets/img/banner/b{i:02d}.jpg" alt="Interior design inspiration"></div>' for i in range(1, 11))}</div>
