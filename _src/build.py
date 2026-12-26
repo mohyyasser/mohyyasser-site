@@ -9,7 +9,15 @@ WA_TXT = '010 180 160 72'
 IMG = OUT + '/assets/img/'
 
 # Newest first: add every new project at the top, so it comes first in Selected work and All projects.
+# compare = site photo against planned finish: 'slide' pairs get a drag slider (the first one leads the page),
+# 'inset' pairs show the finish large with the site photo in the corner. Photos: <img>-NN.jpg and <img>-site-NN.jpg.
 PROJECTS = [
+  dict(slug='apartment-phase-one', img='phase1', cat='apartments', name='Apartment in progress', place='Phase one',
+       kind='Apartment', compound='', year='2026', scope='Finishing', phase='Phase one', status='Under construction',
+       ar='مشروع تحت التنفيذ: تصور لشكل المرحلة الأولى. اسحب الخط على الصورة وشوف المكان دلوقتي وشكله بعد الدهان والأرضيات.',
+       compare=[('01', 'slide', 'Glass block wall and arch'), ('02', 'slide', 'Arched room'),
+                ('03', 'slide', 'Rounded wall recess'), ('04', 'slide', 'Bathroom'),
+                ('05', 'inset', 'Reception'), ('06', 'inset', 'Corridor arch')]),
   dict(slug='commercial-mall-makkah', img='mall', cat='commercial', name='Commercial mall', place='Makkah, Saudi Arabia',
        kind='Commercial mall', compound='Makkah, Saudi Arabia', year='2026', scope='Design proposal',
        cta=('Have a commercial project?', 'ابعتلنا فكرة المشروع ومكانه على واتساب.'),
@@ -162,10 +170,64 @@ def page(title, desc, body, root, dark_header=False):
 </html>
 '''
 
+def status(p):
+    return f'<span class="tag l">{e(p["status"])}</span>' if p.get('status') else ''
+
+def compare(p, c, root, lazy=True):
+    n, mode, cap = c
+    done, site = f"{root}assets/img/{p['img']}-{n}.jpg", f"{root}assets/img/{p['img']}-site-{n}.jpg"
+    lz = ' loading="lazy"' if lazy else ''
+    if mode == 'slide':
+        return f'''<figure class="cmp"><div class="slide">
+  <img src="{done}" alt="{e(cap)}, planned finish"{lz} draggable="false">
+  <img class="s" src="{site}" alt="{e(cap)}, on site now"{lz} draggable="false">
+  <span class="tag l">On site now</span><span class="tag r">Planned finish</span><i></i>
+  <input type="range" min="0" max="100" value="50" aria-label="{e(cap)}: compare the site now with the planned finish">
+</div><figcaption>{e(cap)}</figcaption></figure>'''
+    return f'''<figure class="cmp"><div class="inset">
+  <img src="{done}" alt="{e(cap)}, planned finish"{lz}>
+  <span class="tag r">Planned finish</span>
+  <button type="button" aria-expanded="false" aria-label="{e(cap)}: show the site now"><img src="{site}" alt=""{lz}><span class="tag l">On site now</span></button>
+</div><figcaption>{e(cap)}</figcaption></figure>'''
+
+COMPARE_JS = '''<script>
+document.querySelectorAll('.slide').forEach(box => {
+  const input = box.querySelector('input');
+  const set = v => { v = Math.max(0, Math.min(100, v)); input.value = v; box.style.setProperty('--p', v + '%'); };
+  const at = ev => { const r = box.getBoundingClientRect(); set((ev.clientX - r.left) / r.width * 100); };
+  input.addEventListener('input', () => set(+input.value));
+  box.addEventListener('pointerdown', ev => { if (ev.button) return; box.setPointerCapture(ev.pointerId); if (ev.pointerType === 'mouse') at(ev); });
+  box.addEventListener('pointermove', ev => { if (box.hasPointerCapture(ev.pointerId)) at(ev); });
+});
+document.querySelectorAll('.inset button').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.classList.toggle('open'))));
+</script>'''
+
+def compare_page(p, facts, root):
+    first, rest = p['compare'][0], p['compare'][1:]
+    return f'''
+<section class="wrap sec0">
+  <a class="mono" href="{root}projects/">← All projects</a>
+  <div class="lead2">
+    {compare(p, first, root, lazy=False)}
+    <div>
+      <span class="tag st">{e(p['status'])}</span>
+      <h1>{e(p['name'])}<span class="sub">{e(p['place'])}</span></h1>
+      <p class="ar lead">{e(p['ar'])}</p>
+      <div class="facts">{facts}</div>
+      <p class="muted note">Planned finish images are AI-assisted visualisations made from our own site photos. Lighting and final finishes may differ. We will replace them with real photos when this phase is done.</p>
+    </div>
+  </div>
+</section>
+<section class="wrap sec">
+  <div class="row between"><h2>Now and next</h2><p class="muted">Drag to compare, or tap the small photo.</p></div>
+  <div class="cmps">{''.join(compare(p, c, root) for c in rest)}</div>
+</section>
+{COMPARE_JS}'''
+
 def card(p, root):
     cover = imgs(p)[0]
     return f'''<a class="card" href="{root}projects/{p['slug']}/" data-cat="{p['cat']}">
-  <img src="{root}assets/img/{cover}.jpg" alt="{e(p['name'])}" loading="lazy">
+  <div class="ci"><img src="{root}assets/img/{cover}.jpg" alt="{e(p['name'])}" loading="lazy">{status(p)}</div>
   <div class="mono">{e(meta(p))}</div>
   <div class="ct">{e(p['name'])}</div>
   <div class="cp">{e(p['place'])}</div>
@@ -270,7 +332,7 @@ def project_page(i, p):
     root = '../../'
     ims = imgs(p)
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
-    facts = [('Type', p['kind']), ('Location', p['compound'] or p['place']), ('Year', p['year']), ('Scope', p['scope'])]
+    facts = [('Type', p['kind']), ('Phase', p.get('phase')), ('Location', p['compound'] or ('' if p.get('phase') else p['place'])), ('Year', p['year']), ('Scope', p['scope'])]
     facts = ''.join(f'<div><span class="mono">{a}</span><b>{e(b)}</b></div>' for a, b in facts if b)
     ba = ''
     cta_en, cta_ar = p.get('cta', ('Want this for your home?', 'ابعتلنا اسم الكمبوند والمساحة على واتساب.'))
@@ -293,7 +355,7 @@ def project_page(i, p):
         gallery += [x for x in extra if x != b]
     gal = ''.join(f'<a href="{root}assets/img/{x}.jpg"><img src="{root}assets/img/{x}.jpg" alt="{e(p["name"])}" loading="lazy"></a>' for x in gallery)
     gal_sec = f'<section class="wrap sec"><h2>Gallery</h2><div class="gal">{gal}</div></section>' if gal else ''
-    body = f'''
+    top = compare_page(p, facts, root) if p.get('compare') else f'''
 <section class="wrap sec0">
   <a class="mono" href="{root}projects/">← All projects</a>
   <div class="row between end">
@@ -304,7 +366,8 @@ def project_page(i, p):
   <div class="facts">{facts}</div>
 </section>
 {ba}
-{gal_sec}
+{gal_sec}'''
+    body = f'''{top}
 <section class="dark"><div class="wrap sec row between">
   <div><h2>{e(cta_en)}</h2><p class="ar">{e(cta_ar)}</p></div>
   <a class="btn light" href="{WA}">WhatsApp {WA_TXT}</a></div></section>
