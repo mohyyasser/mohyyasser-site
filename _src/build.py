@@ -13,7 +13,22 @@ IMG = OUT + '/assets/img/'
 # 'inset' pairs show the finish large with the site photo in the corner. Photos: <img>-NN.jpg and <img>-site-NN.jpg.
 # 'plain' shows the photo alone, with no site photo. site = (image, caption) adds one wide site photo at the end. heading, hint and note change the wording around the photos.
 # album = [(NN, 'half' or 'wide', caption)] shows the gallery uncropped with captions, for drawings and wide renders. label replaces the category word.
+# text = (heading, [paragraphs]) adds the project story under the facts. facts = [(label, value)] adds extra facts. album_heading and note change the gallery title and add a line under it.
 PROJECTS = [
+  dict(slug='dar-el-nas', img='darelnas', cat='commercial', label='Community hall', name='Dar El Nas', place='Community hall, Cairo',
+       kind='Community hall', compound='Cairo', year='2026', scope='Concept design', cover='16/9',
+       facts=[('Site', '2,683 m²'), ('Main hall', '602 m²'), ('Capacity', '300 wedding guests'), ('Structure', 'Steel, 22 m clear span'), ('Facade', '80 brick fins'), ('Materials', 'Brick, lime plaster, timber, terrazzo')],
+       cta=('Have a building in mind?', 'ابعتلنا فكرة المشروع ومكانه على واتساب.'),
+       ar='دار الناس. الناس بتيجي في الفرح، ونفس الناس بتيجي في العزا. فعملنا لهم دار واحدة، ببابين.',
+       text=('One house, two doors.', [
+         'In Cairo, one neighbourhood hall often holds a wedding one night and a farewell the next. Dar El Nas, the people’s house, gives each its own way in.',
+         'To the north, an open court leads to a tall wall of glass. To the south, a plain opening in a brick wall leads to a garden and still water. A single roof joins them, low over the garden and rising towards the court.',
+         'Along the street stand eighty brick fins. Each one turns slightly more than the last. The wall begins closed and ends open.',
+         'The hall between them has no columns. It belongs to neither occasion, and is ready for both.']),
+       album_heading='A day at the house',
+       note='Concept project, not built. Images developed from our 3D model of the building and finished with AI.',
+       album=[('01', 'half', 'The dance circle'), ('02', 'half', 'The hall from the street'), ('03', 'half', 'Light through the fins'), ('04', 'half', 'Flowers before the wedding'),
+              ('05', 'half', 'The quiet door'), ('06', 'half', 'Guests in the court'), ('07', 'half', 'Garden and still water'), ('08', 'half', 'The kitchen door'), ('09', 'wide', 'The hall, ready')]),
   dict(slug='rebuild-and-rise-institute', img='rise', cat='commercial', label='Public building', name='Rebuild and Rise Institute', place='Rehabilitation and training institute',
        kind='Institute', compound='', year='2018', scope='Concept design', cover='16/9',
        cta=('Have a building in mind?', 'ابعتلنا فكرة المشروع ومكانه على واتساب.'),
@@ -356,7 +371,7 @@ def project_page(i, p):
     root = '../../'
     ims = imgs(p)
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
-    facts = [('Type', p['kind']), ('Phase', p.get('phase')), ('Location', p['compound'] or ('' if p.get('phase') or p.get('label') else p['place'])), ('Year', p['year']), ('Scope', p['scope'])]
+    facts = [('Type', p['kind']), ('Phase', p.get('phase')), ('Location', p['compound'] or ('' if p.get('phase') or p.get('label') else p['place'])), ('Year', p['year']), ('Scope', p['scope'])] + p.get('facts', [])
     facts = ''.join(f'<div><span class="mono">{a}</span><b>{e(b)}</b></div>' for a, b in facts if b)
     ba = ''
     cta_en, cta_ar = p.get('cta', ('Want this for your home?', 'ابعتلنا اسم الكمبوند والمساحة على واتساب.'))
@@ -379,9 +394,14 @@ def project_page(i, p):
         gallery += [x for x in extra if x != b]
     gal = ''.join(f'<a href="{root}assets/img/{x}.jpg"><img src="{root}assets/img/{x}.jpg" alt="{e(p["name"])}" loading="lazy"></a>' for x in gallery)
     gal_sec = f'<section class="wrap sec"><h2>Gallery</h2><div class="gal">{gal}</div></section>' if gal else ''
+    story = ''
+    if p.get('text'):
+        head, paras = p['text']
+        story = f'<section class="wrap sec story"><h2>{e(head)}</h2><div>{"".join(f"<p>{e(x)}</p>" for x in paras)}</div></section>'
     if p.get('album'):
+        note = f'<p class="muted note">{e(p["note"])}</p>' if p.get('note') else ''
         figs = ''.join(f'<figure class="{size}"><a href="{root}assets/img/{p["img"]}-{n}.jpg"><img src="{root}assets/img/{p["img"]}-{n}.jpg" alt="{e(cap)}" loading="lazy"></a><figcaption>{e(cap)}</figcaption></figure>' for n, size, cap in p['album'])
-        gal_sec = f'<section class="wrap sec"><h2>Renders and drawings</h2><div class="album">{figs}</div></section>'
+        gal_sec = f'<section class="wrap sec"><h2>{e(p.get("album_heading", "Renders and drawings"))}</h2><div class="album">{figs}</div>{note}</section>'
     top = compare_page(p, facts, root) if p.get('compare') else f'''
 <section class="wrap sec0">
   <a class="mono" href="{root}projects/">← All projects</a>
@@ -390,9 +410,9 @@ def project_page(i, p):
     <p class="ar lead w">{e(p['ar'])}</p>
   </div>
   <img class="cover"{f' style="aspect-ratio:{p["cover"]}"' if p.get('cover') else ''} src="{root}assets/img/{ims[0]}.jpg" alt="{e(p['name'])}">
-  <div class="facts">{facts}</div>
+  <div class="facts{' many' if p.get('facts') else ''}">{facts}</div>
 </section>
-{ba}
+{story}{ba}
 {gal_sec}'''
     body = f'''{top}
 <section class="dark"><div class="wrap sec row between">
