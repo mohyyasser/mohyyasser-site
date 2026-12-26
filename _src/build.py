@@ -25,6 +25,10 @@ PROJECTS = [
   dict(slug='anwaar-residence', img='anwaar', cat='construction', name='ANWAAR Residence', place='North Coast',
        kind='Residential development', compound='North Coast', year='2026', scope='Real estate development concept',
        ar='فكرة تطوير عقاري لمشروع سكني في الساحل الشمالي: الهوية، الموقع، والمباني.'),
+  dict(slug='commercial-mall-makkah', img='mall', cat='commercial', name='Commercial mall', place='Makkah, Saudi Arabia',
+       kind='Commercial mall', compound='Makkah, Saudi Arabia', year='2026', scope='Design proposal',
+       cta=('Have a commercial project?', 'ابعتلنا فكرة المشروع ومكانه على واتساب.'),
+       ar='مقترح تصميمي لمول تجاري في مكة المكرمة: خطوط منحنية، واجهات زجاج، وإضاءة ترسم المبنى بالليل.'),
   dict(slug='coffee-shop-d5', img='cafe', cat='commercial', name='Coffee shop', place='D5, Cairo',
        kind='Coffee shop', compound='D5, Cairo', year='2026', scope='Interior design',
        ar='تصميم كافيه بلون واحد دافئ من الأرضية للسقف، ورفوف بإضاءة مخفية.'),
@@ -268,6 +272,7 @@ def project_page(i, p):
     facts = [('Type', p['kind']), ('Location', p['compound'] or p['place']), ('Year', p['year']), ('Scope', p['scope'])]
     facts = ''.join(f'<div><span class="mono">{a}</span><b>{e(b)}</b></div>' for a, b in facts if b)
     ba = ''
+    cta_en, cta_ar = p.get('cta', ('Want this for your home?', 'ابعتلنا اسم الكمبوند والمساحة على واتساب.'))
     gallery = [x for x in ims[1:]]
     if p.get('before'):
         b, a, cap = p['before']
@@ -300,7 +305,7 @@ def project_page(i, p):
 {ba}
 {gal_sec}
 <section class="dark"><div class="wrap sec row between">
-  <div><h2>Want this for your home?</h2><p class="ar">ابعتلنا اسم الكمبوند والمساحة على واتساب.</p></div>
+  <div><h2>{e(cta_en)}</h2><p class="ar">{e(cta_ar)}</p></div>
   <a class="btn light" href="{WA}">WhatsApp {WA_TXT}</a></div></section>
 <section class="wrap sec0 row between"><a href="{root}projects/"><b>← All projects</b></a><a href="{root}projects/{nxt['slug']}/"><b>Next: {e(nxt['name'])} →</b></a></section>'''
     return page(f"{p['name']}, {p['place']} | Mohy Yasser Developments", f"{p['scope']} by MY Developments. {p['place']}.", body, root)
