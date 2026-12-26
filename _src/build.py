@@ -8,7 +8,12 @@ WA = 'https://wa.me/201018016072'
 WA_TXT = '010 180 160 72'
 IMG = OUT + '/assets/img/'
 
+# Newest first: add every new project at the top, so it opens the All projects page.
 PROJECTS = [
+  dict(slug='commercial-mall-makkah', img='mall', cat='commercial', name='Commercial mall', place='Makkah, Saudi Arabia',
+       kind='Commercial mall', compound='Makkah, Saudi Arabia', year='2026', scope='Design proposal',
+       cta=('Have a commercial project?', 'ابعتلنا فكرة المشروع ومكانه على واتساب.'),
+       ar='مقترح تصميمي لمول تجاري في مكة المكرمة: خطوط منحنية، واجهات زجاج، وإضاءة ترسم المبنى بالليل.'),
   dict(slug='twin-house-hyde-park', img='twin', cat='villas', name='Twin House', place='Mountain View Hyde Park, New Cairo',
        kind='Twin house (villa)', compound='Mountain View Hyde Park', year='2024', scope='Turnkey finishing',
        ar='تشطيب متكامل لتوين هاوس في ماونتن فيو هايد بارك، من المحارة حتى آخر وحدة إضاءة: رخام، خشب، حمامات كاملة، وسلم رخام أسود.',
@@ -25,10 +30,6 @@ PROJECTS = [
   dict(slug='anwaar-residence', img='anwaar', cat='construction', name='ANWAAR Residence', place='North Coast',
        kind='Residential development', compound='North Coast', year='2026', scope='Real estate development concept',
        ar='فكرة تطوير عقاري لمشروع سكني في الساحل الشمالي: الهوية، الموقع، والمباني.'),
-  dict(slug='commercial-mall-makkah', img='mall', cat='commercial', name='Commercial mall', place='Makkah, Saudi Arabia',
-       kind='Commercial mall', compound='Makkah, Saudi Arabia', year='2026', scope='Design proposal',
-       cta=('Have a commercial project?', 'ابعتلنا فكرة المشروع ومكانه على واتساب.'),
-       ar='مقترح تصميمي لمول تجاري في مكة المكرمة: خطوط منحنية، واجهات زجاج، وإضاءة ترسم المبنى بالليل.'),
   dict(slug='coffee-shop-d5', img='cafe', cat='commercial', name='Coffee shop', place='D5, Cairo',
        kind='Coffee shop', compound='D5, Cairo', year='2026', scope='Interior design',
        ar='تصميم كافيه بلون واحد دافئ من الأرضية للسقف، ورفوف بإضاءة مخفية.'),
@@ -171,7 +172,8 @@ def card(p, root):
 </a>'''
 
 def home():
-    feat = [PROJECTS[0], PROJECTS[1], PROJECTS[3]]
+    by_slug = {p['slug']: p for p in PROJECTS}
+    feat = [by_slug[x] for x in ('twin-house-hyde-park', 'apartment-new-cairo', 'villa-el-alamein')]
     body = f'''
 <section class="hero">
   <div class="hero-grid">{''.join(f'<div><img src="assets/img/banner/b{i:02d}.jpg" alt="Interior design inspiration"></div>' for i in range(1, 11))}</div>
