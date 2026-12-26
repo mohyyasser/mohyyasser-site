@@ -8,7 +8,7 @@ WA = 'https://wa.me/201018016072'
 WA_TXT = '010 180 160 72'
 IMG = OUT + '/assets/img/'
 
-# Newest first: add every new project at the top, so it opens the All projects page.
+# Newest first: add every new project at the top, so it comes first in Selected work and All projects.
 PROJECTS = [
   dict(slug='commercial-mall-makkah', img='mall', cat='commercial', name='Commercial mall', place='Makkah, Saudi Arabia',
        kind='Commercial mall', compound='Makkah, Saudi Arabia', year='2026', scope='Design proposal',
@@ -172,8 +172,7 @@ def card(p, root):
 </a>'''
 
 def home():
-    by_slug = {p['slug']: p for p in PROJECTS}
-    feat = [by_slug[x] for x in ('twin-house-hyde-park', 'apartment-new-cairo', 'villa-el-alamein')]
+    feat = PROJECTS[:3]  # Selected work: the three newest
     body = f'''
 <section class="hero">
   <div class="hero-grid">{''.join(f'<div><img src="assets/img/banner/b{i:02d}.jpg" alt="Interior design inspiration"></div>' for i in range(1, 11))}</div>
