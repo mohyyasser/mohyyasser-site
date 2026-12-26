@@ -15,7 +15,7 @@ IMG = OUT + '/assets/img/'
 # album = [(NN, 'half' or 'wide', caption)] shows the gallery uncropped with captions, for drawings and wide renders. label replaces the category word.
 PROJECTS = [
   dict(slug='rebuild-and-rise-institute', img='rise', cat='commercial', label='Public building', name='Rebuild and Rise Institute', place='Rehabilitation and training institute',
-       kind='Institute', compound='', year='2019', scope='Concept design', cover='1260/417',
+       kind='Institute', compound='', year='2018', scope='Concept design', cover='16/9',
        cta=('Have a building in mind?', 'ابعتلنا فكرة المشروع ومكانه على واتساب.'),
        ar='تصميم معماري لمعهد بيدي الناس فرصة تانية وبداية جديدة: ورش، فصول، قاعة معارض ومسرح مفتوح حوالين حوش أخضر. شكل المبنى مستوحى من رحلة الرجوع للمجتمع، خطوة بخطوة.',
        album=[('02', 'wide', 'Green wall facade'), ('03', 'half', 'Between the two buildings'), ('04', 'half', 'Folded roof'),
