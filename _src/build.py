@@ -13,6 +13,10 @@ IMG = OUT + '/assets/img/'
 # 'inset' pairs show the finish large with the site photo in the corner. Photos: <img>-NN.jpg and <img>-site-NN.jpg.
 # 'plain' shows the photo alone, with no site photo. site = (image, caption) adds one wide site photo at the end. heading, hint and note change the wording around the photos.
 PROJECTS = [
+  dict(slug='shaded-arcade-makkah', img='arcade', cat='commercial', name='The shaded arcade', place='Makkah, Saudi Arabia',
+       kind='Shops around courtyards', compound='Makkah, Saudi Arabia', year='2026', scope='Design proposal', cover='5/4',
+       cta=('Have a commercial project?', 'ابعتلنا فكرة المشروع ومكانه على واتساب.'),
+       ar='مقترح تصميمي لمحلات حوالين أفنية: رواق حجر مظلل تمشي تحته من محل للتاني، والضل جزء من التصميم.'),
   dict(slug='apartment-grey-porcelain', img='grey', cat='apartments', name='Apartment in white and grey', place='New Cairo',
        kind='Apartment', compound='New Cairo', year='2026', scope='Finishing', phase='Paint, ceilings and floors', status='Paint and floors done',
        ar='شقة في القاهرة الجديدة خلصنا فيها الدهانات والأسقف والأرضيات: حوائط بيضا، سقف جبس بفاصل ظل، وبورسلين رمادي.',
@@ -378,7 +382,7 @@ def project_page(i, p):
     <h1>{e(p['name'])}<span class="sub">{e(p['place'])}</span></h1>
     <p class="ar lead w">{e(p['ar'])}</p>
   </div>
-  <img class="cover" src="{root}assets/img/{ims[0]}.jpg" alt="{e(p['name'])}">
+  <img class="cover"{f' style="aspect-ratio:{p["cover"]}"' if p.get('cover') else ''} src="{root}assets/img/{ims[0]}.jpg" alt="{e(p['name'])}">
   <div class="facts">{facts}</div>
 </section>
 {ba}
