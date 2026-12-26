@@ -11,14 +11,15 @@ IMG = OUT + '/assets/img/'
 # Newest first: add every new project at the top, so it comes first in Selected work and All projects.
 # compare = site photo against planned finish: 'slide' pairs get a drag slider (the first one leads the page),
 # 'inset' pairs show the finish large with the site photo in the corner. Photos: <img>-NN.jpg and <img>-site-NN.jpg.
-# 'plain' shows the photo alone, with no site photo. heading, hint and note change the wording around the photos.
+# 'plain' shows the photo alone, with no site photo. site = (image, caption) adds one wide site photo at the end. heading, hint and note change the wording around the photos.
 PROJECTS = [
   dict(slug='apartment-grey-porcelain', img='grey', cat='apartments', name='Apartment in white and grey', place='New Cairo',
        kind='Apartment', compound='New Cairo', year='2026', scope='Finishing', phase='Paint, ceilings and floors', status='Paint and floors done',
        ar='شقة في القاهرة الجديدة خلصنا فيها الدهانات والأسقف والأرضيات: حوائط بيضا، سقف جبس بفاصل ظل، وبورسلين رمادي.',
        heading='More of the apartment', hint='',
        note='AI-assisted retouches of our own site photos. The floor was covered for protection, so its tile is shown indicatively.',
-       compare=[('01', 'plain', 'Reception and balcony'), ('02', 'plain', 'Reception and corridor'), ('03', 'plain', 'Entrance')]),
+       compare=[('01', 'plain', 'Reception and balcony'), ('02', 'plain', 'Reception and corridor'), ('03', 'plain', 'Entrance')],
+       site=('grey-site', 'The same rooms on site, before the clean-up')),
   dict(slug='apartment-phase-one', img='phase1', cat='apartments', name='Apartment in progress', place='Phase one',
        kind='Apartment', compound='', year='2026', scope='Finishing', phase='Phase one', status='Under construction',
        ar='مشروع تحت التنفيذ: تصور لشكل المرحلة الأولى. اسحب الخط على الصورة وشوف المكان دلوقتي وشكله بعد الدهان والأرضيات.',
@@ -215,6 +216,10 @@ document.querySelectorAll('.inset button').forEach(b => b.addEventListener('clic
 
 def compare_page(p, facts, root):
     first, rest = p['compare'][0], p['compare'][1:]
+    site = ''
+    if p.get('site'):
+        img, cap = p['site']
+        site = f'<figure class="cmp wide"><a href="{root}assets/img/{img}.jpg"><img src="{root}assets/img/{img}.jpg" alt="{e(cap)}" loading="lazy"></a><figcaption>{e(cap)}</figcaption></figure>'
     return f'''
 <section class="wrap sec0">
   <a class="mono" href="{root}projects/">← All projects</a>
@@ -231,7 +236,7 @@ def compare_page(p, facts, root):
 </section>
 <section class="wrap sec">
   <div class="row between"><h2>{e(p.get("heading", "Now and next"))}</h2><p class="muted">{e(p.get("hint", "Drag to compare, or tap the small photo."))}</p></div>
-  <div class="cmps">{''.join(compare(p, c, root) for c in rest)}</div>
+  <div class="cmps">{''.join(compare(p, c, root) for c in rest)}</div>{site}
 </section>
 {COMPARE_JS}'''
 
