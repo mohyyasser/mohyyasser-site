@@ -174,3 +174,11 @@ h2.grp:first-child{margin-top:0}
 .inset button.open{left:0;bottom:0;width:100%;height:100%;border-width:0}
 @media(max-width:700px){.lead2,.cmps{grid-template-columns:minmax(0,1fr)}.cmp .tag{font-size:11px;padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){.inset button{transition:none}}
+
+/* uncropped gallery for renders and drawings */
+.album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;margin-top:28px}
+.album figure{margin:0}
+.album .wide{grid-column:1/-1}
+.album img{width:100%;height:auto}
+.album figcaption{color:#555;margin-top:10px}
+@media(max-width:700px){.album{grid-template-columns:minmax(0,1fr)}}

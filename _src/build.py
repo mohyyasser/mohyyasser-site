@@ -12,7 +12,15 @@ IMG = OUT + '/assets/img/'
 # compare = site photo against planned finish: 'slide' pairs get a drag slider (the first one leads the page),
 # 'inset' pairs show the finish large with the site photo in the corner. Photos: <img>-NN.jpg and <img>-site-NN.jpg.
 # 'plain' shows the photo alone, with no site photo. site = (image, caption) adds one wide site photo at the end. heading, hint and note change the wording around the photos.
+# album = [(NN, 'half' or 'wide', caption)] shows the gallery uncropped with captions, for drawings and wide renders. label replaces the category word.
 PROJECTS = [
+  dict(slug='rebuild-and-rise-institute', img='rise', cat='commercial', label='Public building', name='Rebuild and Rise Institute', place='Rehabilitation and training institute',
+       kind='Institute', compound='', year='2019', scope='Concept design', cover='1260/417',
+       cta=('Have a building in mind?', 'ابعتلنا فكرة المشروع ومكانه على واتساب.'),
+       ar='تصميم معماري لمعهد بيساعد الخارجين من السجن يبدأوا من جديد: ورش، فصول، قاعة معارض ومسرح مفتوح حوالين حوش أخضر. شكل المبنى مستوحى من المراحل اللي بيمروا بيها لحد ما يرجعوا للمجتمع.',
+       album=[('02', 'wide', 'Green wall facade'), ('03', 'half', 'Between the two buildings'), ('04', 'half', 'Folded roof'),
+              ('05', 'half', 'Roof, structure and floors, layer by layer'), ('06', 'half', 'Green wall detail'),
+              ('07', 'half', 'Right and back elevations'), ('08', 'half', 'Front and left elevations'), ('09', 'wide', 'Sections')]),
   dict(slug='shaded-arcade-makkah', img='arcade', cat='commercial', name='The shaded arcade', place='Makkah, Saudi Arabia',
        kind='Shops around courtyards', compound='Makkah, Saudi Arabia', year='2026', scope='Design proposal', cover='5/4',
        cta=('Have a commercial project?', 'ابعتلنا فكرة المشروع ومكانه على واتساب.'),
@@ -102,7 +110,7 @@ def imgs(p):
 
 def meta(p):
     one = dict(apartments='Apartment', villas='Villa', construction='Construction', commercial='Commercial')
-    return ' · '.join(x for x in [one[p['cat']], p['scope'], p['year']] if x)
+    return ' · '.join(x for x in [p.get('label') or one[p['cat']], p['scope'], p['year']] if x)
 
 def wa(text):
     import urllib.parse
@@ -352,7 +360,7 @@ def project_page(i, p):
     root = '../../'
     ims = imgs(p)
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
-    facts = [('Type', p['kind']), ('Phase', p.get('phase')), ('Location', p['compound'] or ('' if p.get('phase') else p['place'])), ('Year', p['year']), ('Scope', p['scope'])]
+    facts = [('Type', p['kind']), ('Phase', p.get('phase')), ('Location', p['compound'] or ('' if p.get('phase') or p.get('label') else p['place'])), ('Year', p['year']), ('Scope', p['scope'])]
     facts = ''.join(f'<div><span class="mono">{a}</span><b>{e(b)}</b></div>' for a, b in facts if b)
     ba = ''
     cta_en, cta_ar = p.get('cta', ('Want this for your home?', 'ابعتلنا اسم الكمبوند والمساحة على واتساب.'))
@@ -375,6 +383,9 @@ def project_page(i, p):
         gallery += [x for x in extra if x != b]
     gal = ''.join(f'<a href="{root}assets/img/{x}.jpg"><img src="{root}assets/img/{x}.jpg" alt="{e(p["name"])}" loading="lazy"></a>' for x in gallery)
     gal_sec = f'<section class="wrap sec"><h2>Gallery</h2><div class="gal">{gal}</div></section>' if gal else ''
+    if p.get('album'):
+        figs = ''.join(f'<figure class="{size}"><a href="{root}assets/img/{p["img"]}-{n}.jpg"><img src="{root}assets/img/{p["img"]}-{n}.jpg" alt="{e(cap)}" loading="lazy"></a><figcaption>{e(cap)}</figcaption></figure>' for n, size, cap in p['album'])
+        gal_sec = f'<section class="wrap sec"><h2>Renders and drawings</h2><div class="album">{figs}</div></section>'
     top = compare_page(p, facts, root) if p.get('compare') else f'''
 <section class="wrap sec0">
   <a class="mono" href="{root}projects/">← All projects</a>
