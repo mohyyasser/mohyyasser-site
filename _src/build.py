@@ -11,7 +11,14 @@ IMG = OUT + '/assets/img/'
 # Newest first: add every new project at the top, so it comes first in Selected work and All projects.
 # compare = site photo against planned finish: 'slide' pairs get a drag slider (the first one leads the page),
 # 'inset' pairs show the finish large with the site photo in the corner. Photos: <img>-NN.jpg and <img>-site-NN.jpg.
+# 'plain' shows the photo alone, with no site photo. heading, hint and note change the wording around the photos.
 PROJECTS = [
+  dict(slug='apartment-grey-porcelain', img='grey', cat='apartments', name='Apartment in white and grey', place='New Cairo',
+       kind='Apartment', compound='New Cairo', year='2026', scope='Finishing', phase='Paint, ceilings and floors', status='Paint and floors done',
+       ar='شقة في القاهرة الجديدة خلصنا فيها الدهانات والأسقف والأرضيات: حوائط بيضا، سقف جبس بفاصل ظل، وبورسلين رمادي.',
+       heading='More of the apartment', hint='',
+       note='AI-assisted retouches of our own site photos. The floor was covered for protection, so its tile is shown indicatively.',
+       compare=[('01', 'plain', 'Reception and balcony'), ('02', 'plain', 'Reception and corridor'), ('03', 'plain', 'Entrance')]),
   dict(slug='apartment-phase-one', img='phase1', cat='apartments', name='Apartment in progress', place='Phase one',
        kind='Apartment', compound='', year='2026', scope='Finishing', phase='Phase one', status='Under construction',
        ar='مشروع تحت التنفيذ: تصور لشكل المرحلة الأولى. اسحب الخط على الصورة وشوف المكان دلوقتي وشكله بعد الدهان والأرضيات.',
@@ -173,10 +180,14 @@ def page(title, desc, body, root, dark_header=False):
 def status(p):
     return f'<span class="tag l">{e(p["status"])}</span>' if p.get('status') else ''
 
+NOTE = 'Planned finish images are AI-assisted visualisations made from our own site photos. Lighting and final finishes may differ. We will replace them with real photos when this phase is done.'
+
 def compare(p, c, root, lazy=True):
     n, mode, cap = c
     done, site = f"{root}assets/img/{p['img']}-{n}.jpg", f"{root}assets/img/{p['img']}-site-{n}.jpg"
     lz = ' loading="lazy"' if lazy else ''
+    if mode == 'plain':
+        return f'<figure class="cmp"><div class="inset"><img src="{done}" alt="{e(cap)}"{lz}></div><figcaption>{e(cap)}</figcaption></figure>'
     if mode == 'slide':
         return f'''<figure class="cmp"><div class="slide">
   <img src="{done}" alt="{e(cap)}, planned finish"{lz} draggable="false">
@@ -214,12 +225,12 @@ def compare_page(p, facts, root):
       <h1>{e(p['name'])}<span class="sub">{e(p['place'])}</span></h1>
       <p class="ar lead">{e(p['ar'])}</p>
       <div class="facts">{facts}</div>
-      <p class="muted note">Planned finish images are AI-assisted visualisations made from our own site photos. Lighting and final finishes may differ. We will replace them with real photos when this phase is done.</p>
+      <p class="muted note">{e(p.get("note", NOTE))}</p>
     </div>
   </div>
 </section>
 <section class="wrap sec">
-  <div class="row between"><h2>Now and next</h2><p class="muted">Drag to compare, or tap the small photo.</p></div>
+  <div class="row between"><h2>{e(p.get("heading", "Now and next"))}</h2><p class="muted">{e(p.get("hint", "Drag to compare, or tap the small photo."))}</p></div>
   <div class="cmps">{''.join(compare(p, c, root) for c in rest)}</div>
 </section>
 {COMPARE_JS}'''
