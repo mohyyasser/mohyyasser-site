@@ -15,6 +15,20 @@ IMG = OUT + '/assets/img/'
 # album = [(NN, 'half' or 'wide', caption)] shows the gallery uncropped with captions, for drawings and wide renders. label replaces the category word.
 # text = (heading, [paragraphs]) adds the project story under the facts. facts = [(label, value)] adds extra facts. album_heading and note change the gallery title and add a line under it.
 PROJECTS = [
+  dict(slug='beit-el-ezwa', img='ezwa', cat='villas', label='Family house', name='Beit El Ezwa', place='Family house, Cairo',
+       kind='Family house', compound='Cairo', year='2026', scope='Concept design', cover='16/9',
+       facts=[('Site', '300 m²'), ('Floor area', 'About 1,020 m², 5 levels'), ('Day one', 'Frame, stair, court and ground floor'), ('Year twenty', '5 homes filled, 3 bays open'), ('Structure', 'Concrete frame, 4.75 m bays'), ('Materials', 'Board-marked concrete, red brick, bronze, terrazzo')],
+       cta=('Building for your family?', 'ابعتلنا مكان الأرض ومساحتها على واتساب.'),
+       ar='بيت العزوة. الهيكل بيتبني مرة واحدة، والعيلة بتكمّله على عشرين سنة. كل جوازة، بيت جديد بيتقفل بالطوب. ولحد ما ييجي دوره، الدور الفاضي جنينة وغسيل وكورة.',
+       text=('Built once. Filled over twenty years.', [
+         'Many families in Cairo build one floor and leave steel bars standing on the roof for the day a child marries. The bars rust, and the house looks unfinished for years.',
+         'Beit El Ezwa, the house of kin, makes the waiting part of the design. The full concrete frame is built once, on day one, with its foundations, stair and services ready. The family then fills it over twenty years. With each marriage, one more home is closed in its own red brick.',
+         'The empty floors are never wasted. They are gardens, a place to dry clothes and a place to play. The bays above the entrance always stay open, so light and air reach a planted court at the centre.',
+         'By year twenty, five homes are lived in and three bays are still open. The house is never finished, and never looks unfinished.']),
+       album_heading='Life while it waits',
+       note='Concept project, not built. Images developed from our 3D model of the building and finished with AI.',
+       album=[('01', 'half', 'The street at dusk'), ('02', 'half', 'Laundry day'), ('03', 'half', 'The way in'), ('04', 'half', 'Football upstairs'), ('05', 'wide', 'Her garden'),
+              ('06', 'half', 'The corner'), ('07', 'half', 'The shop window'), ('08', 'half', 'The court'), ('09', 'half', 'Year twenty')]),
   dict(slug='dar-el-nas', img='darelnas', cat='commercial', label='Community hall', name='Dar El Nas', place='Community hall, Cairo',
        kind='Community hall', compound='Cairo', year='2026', scope='Concept design', cover='16/9',
        facts=[('Site', '2,683 m²'), ('Main hall', '602 m²'), ('Capacity', '300 wedding guests'), ('Structure', 'Steel, 22 m clear span'), ('Facade', '80 brick fins'), ('Materials', 'Brick, lime plaster, timber, terrazzo')],
