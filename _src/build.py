@@ -12,9 +12,19 @@ IMG = OUT + '/assets/img/'
 # compare = site photo against planned finish: 'slide' pairs get a drag slider (the first one leads the page),
 # 'inset' pairs show the finish large with the site photo in the corner. Photos: <img>-NN.jpg and <img>-site-NN.jpg.
 # 'plain' shows the photo alone, with no site photo. site = (image, caption) adds one wide site photo at the end. heading, hint and note change the wording around the photos.
-# album = [(NN, 'half' or 'wide', caption)] shows the gallery uncropped with captions, for drawings and wide renders. label replaces the category word.
+# album = [(NN, 'half', 'third' or 'wide', caption)] shows the gallery uncropped with captions, for drawings and wide renders. label replaces the category word.
 # text = (heading, [paragraphs]) adds the project story under the facts. facts = [(label, value)] adds extra facts. album_heading and note change the gallery title and add a line under it.
 PROJECTS = [
+  dict(slug='apartment-sheikh-zayed', img='zayed', cat='apartments', name='Apartment in travertine and walnut', place='Sheikh Zayed, Egypt',
+       kind='Apartment', compound='Sheikh Zayed, Egypt', year='2026', scope='Interior design', cover='16/10',
+       facts=[('Area', 'About 154 m² net'), ('Bedrooms', '2, with a master suite'), ('Materials', 'Travertine, walnut, smoked glass')],
+       ar='تصميم داخلي لشقة في الشيخ زايد: ترافرتين فاتح، خشب جوز غامق، وإضاءة مخفية دافية. الريسبشن مفتوح على السفرة والمطبخ، والماستر بدريسنج وحمام خاص.',
+       album_heading='Room by room',
+       note='3D renders of our design.',
+       album=[('01', 'wide', 'Living room, travertine TV wall'), ('02', 'half', 'Dining'), ('03', 'half', 'Kitchen'),
+              ('04', 'third', 'Kitchen island'), ('05', 'third', 'Entrance'), ('06', 'third', 'Corridor'),
+              ('07', 'wide', 'Master bedroom'), ('08', 'half', 'Walnut wall behind the bed'), ('09', 'half', 'Master bathroom'),
+              ('10', 'half', 'Master bedroom, towards the dressing room'), ('11', 'half', 'Second bedroom')]),
   dict(slug='beit-el-ezwa', img='ezwa', cat='villas', label='Family house', name='Beit El Ezwa', place='Family house, Cairo',
        kind='Family house', compound='Cairo', year='2026', scope='Concept design', cover='16/9',
        facts=[('Site', '300 m²'), ('Floor area', 'About 1,020 m², 5 levels'), ('Day one', 'Frame, stair, court and ground floor'), ('Year twenty', '5 homes filled, 3 bays open'), ('Structure', 'Concrete frame, 4.75 m bays'), ('Materials', 'Board-marked concrete, red brick, bronze, terrazzo')],

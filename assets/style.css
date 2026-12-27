@@ -176,12 +176,13 @@ h2.grp:first-child{margin-top:0}
 @media(prefers-reduced-motion:reduce){.inset button{transition:none}}
 
 /* uncropped gallery for renders and drawings */
-.album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;margin-top:28px}
-.album figure{margin:0}
+.album{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 20px;margin-top:28px}
+.album figure{margin:0;grid-column:span 3}
+.album .third{grid-column:span 2}
 .album .wide{grid-column:1/-1}
 .album img{width:100%;height:auto}
 .album figcaption{color:#555;margin-top:10px}
-@media(max-width:700px){.album{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.album{grid-template-columns:minmax(0,1fr)}.album figure,.album .third{grid-column:1/-1}}
 
 /* project story text */
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;padding-bottom:0}
