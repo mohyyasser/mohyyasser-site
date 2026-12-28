@@ -126,6 +126,16 @@ SERVICES = [
   ('18-windows', 'Aluminium and UPVC', 'ألوميتال و UPVC', 'Outdoor and furniture', 'شبابيك وأبواب ألوميتال و UPVC.'),
   ('19-mobjects', 'Furniture by Mobjects', 'فرش من Mobjects', 'Outdoor and furniture', 'فرش وقطع ديكور من Mobjects.'),
 ]
+# Investment opportunities, on their own page (/opportunities/) with one small line on the home page.
+# size or price left '' shows "عند الطلب". Never add the owner's name or the exact address.
+# photo = image name in assets/img. concept=True keeps it small and muted and marks it as our render, not the real place; drop it once a real photo is in.
+# sold=True marks it as sold and removes its button.
+OPPS = [
+  dict(ref='MY-01', name='أرض بالساحل الشمالي', size='', price='', photo='opp-sahel', concept=True, scope='التصميم والبناء'),
+  dict(ref='MY-02', name='أرض بمدينة ٦ أكتوبر', size='٦٠٠ متر', price='', photo='opp-october', concept=True, scope='التصميم والبناء'),
+  dict(ref='MY-03', name='شقة دوبلكس بمدينة ٦ أكتوبر', size='', price='', photo='opp-duplex', concept=True, scope='التصميم والتشطيب'),
+  dict(ref='MY-04', name='مول تجاري بمدينة بنها', size='', price='', photo='opp-mall', concept=True, scope='التصميم والتجهيز'),
+]
 SEPARATE_ITEMS = ['تأسيس الكهرباء', 'تأسيس السباكة', 'شفاطات وتهوية', 'العزل المائي والحراري', 'التدفئة', 'جبس بورد', 'دهانات', 'أرضيات', 'حمامات', 'إضاءة', 'Smart Home', 'تكييف', 'مطابخ', 'دريسنج', 'ألوميتال و UPVC']
 VIDEOS = ['site-01', 'site-02', 'site-03', 'site-04']  # assets/video/<name>.mp4 + .jpg poster, newest first
 
@@ -159,6 +169,39 @@ def svc_card(sv, root):
   <div class="ct">{e(en)}</div>
   <p class="ar">{e(desc)}</p>
 </a>'''
+
+def opp_row(o, root):
+    ask = 'عند الطلب'
+    cap = '<figcaption>تصور مبدئي</figcaption>' if o.get('concept') else ''
+    alt = o['name'] + ('، تصور مبدئي' if cap else '')
+    end = '<span class="sold">تم البيع</span>' if o.get('sold') else f'<a class="btn light" href="{wa("السلام عليكم، أرغب في تفاصيل الفرصة " + o["ref"] + ": " + o["name"])}">طلب التفاصيل</a>'
+    return f'''<article class="opp{' sketch' if cap else ''}">
+  <div class="t"><span class="ref" dir="ltr">{o['ref']}</span><h2>{e(o['name'])}</h2><p>نتولى {e(o['scope'])}</p></div>
+  <dl><div><dt>المساحة</dt><dd>{e(o['size'] or ask)}</dd></div><div><dt>السعر</dt><dd>{e(o['price'] or ask)}</dd></div></dl>
+  <figure><img src="{root}assets/img/{o['photo']}.jpg" alt="{e(alt)}" loading="lazy">{cap}</figure>
+  {end}
+</article>'''
+
+def opps_page():
+    steps = [('التفاصيل', 'نرسل لك بيانات الفرصة وموقعها عند الطلب.'), ('الدراسة', 'نعاين الموقع ونقدم دراسة مبدئية للتصميم والتكلفة.'), ('التنفيذ', 'بعد الشراء نتولى التصميم والتنفيذ حتى التسليم.')]
+    body = f'''
+<main class="opps" lang="ar" dir="rtl">
+<section class="wrap opps-top">
+  <h1>فرص استثمارية</h1>
+  <div><p class="intro">أراضٍ ووحدات مختارة، معروضة من أصحابها مباشرة، مع دراسة مبدئية للتصميم والتكلفة عند الطلب.</p>
+  <p class="range"><span>قيمة الفرص</span><b>من ٥ إلى ٥٠ مليون جنيه</b></p></div>
+</section>
+<section class="wrap opp-list">{''.join(opp_row(o, '../') for o in OPPS)}</section>
+<section class="wrap opp-steps"><h2>من الفرصة إلى التسليم</h2><ol>{''.join(f'<li><b>{a}</b><p>{b}</p></li>' for a, b in steps)}</ol></section>
+<section class="wrap opp-own"><h2>لديك أرض أو وحدة وتريد دراستها؟</h2><a class="btn light" href="{wa('السلام عليكم، لدي أرض أو وحدة وأرغب في دراسة مبدئية لها')}">تواصل عبر واتساب</a></section>
+<p class="wrap fine">{'الصور تصورات مبدئية من تصميمنا، وليست صورًا للعقار نفسه. ' if any(o.get('concept') for o in OPPS) else ''}البيانات مقدمة من أصحاب العقارات، وننصح بمراجعة المستندات مع محامٍ قبل دفع أي مبلغ.</p>
+</main>'''
+    return page('فرص استثمارية | Mohy Yasser Developments', 'أراضٍ ووحدات مختارة، مع دراسة مبدئية للتصميم والبناء والتشطيب.', body, '../', dark_header=True)
+
+def opps_line():
+    return '''<section class="wrap opp-line" lang="ar" dir="rtl">
+  <a class="gold" href="opportunities/">فرص استثمارية</a><p>أراضٍ ووحدات مختارة، مع دراسة مبدئية للتصميم والتكلفة.</p>
+</section>'''
 
 def separate_band(root):
     chips = ''.join(f'<span>{e(x)}</span>' for x in SEPARATE_ITEMS)
@@ -350,6 +393,7 @@ def home():
     <p class="ar">نشتغل حالياً في ماونتن فيو هايد بارك، ماونتن فيو آي سيتي، وشاليا تاج سيتي. تقدر تزور مشاريعنا الحالية وتشوف الشغل بنفسك.</p>
   </div>
 </section>
+{opps_line()}
 <section class="band">
   <div class="wrap row gap big">
     <span class="mono">Compounds we work in</span><b>Mountain View Hyde Park</b><b>Mountain View iCity</b><b>Shalya, Taj City</b>
@@ -452,11 +496,12 @@ def w(path, s):
 w(OUT + '/index.html', home())
 w(OUT + '/projects/index.html', projects_page())
 w(OUT + '/services/index.html', services_page())
+w(OUT + '/opportunities/index.html', opps_page())
 for i, p in enumerate(PROJECTS):
     w(f"{OUT}/projects/{p['slug']}/index.html", project_page(i, p))
 w(OUT + '/404.html', page('Page not found | Mohy Yasser Developments', 'Page not found', '<section class="wrap sec cta"><h1>Page not found.</h1><p><a class="btn darkb" href="/">Go to the home page</a></p></section>', '/'))
 w(OUT + '/CNAME', 'mohyyasser.com\n')
 w(OUT + '/robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://mohyyasser.com/sitemap.xml\n')
-urls = ['', 'projects/', 'services/'] + [f"projects/{p['slug']}/" for p in PROJECTS]
+urls = ['', 'projects/', 'services/', 'opportunities/'] + [f"projects/{p['slug']}/" for p in PROJECTS]
 w(OUT + '/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://mohyyasser.com/{u}</loc></url>' for u in urls) + '</urlset>\n')
 print('built', len(PROJECTS), 'projects')
