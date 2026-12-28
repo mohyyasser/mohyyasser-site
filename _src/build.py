@@ -137,7 +137,7 @@ OPPS = [
   dict(ref='MY-04', name='مول تجاري بمدينة بنها', size='', price='', photo='opp-mall', concept=True, scope='التصميم والتجهيز'),
 ]
 SEPARATE_ITEMS = ['تأسيس الكهرباء', 'تأسيس السباكة', 'شفاطات وتهوية', 'العزل المائي والحراري', 'التدفئة', 'جبس بورد', 'دهانات', 'أرضيات', 'حمامات', 'إضاءة', 'Smart Home', 'تكييف', 'مطابخ', 'دريسنج', 'ألوميتال و UPVC']
-VIDEOS = ['site-01', 'site-02', 'site-03', 'site-04']  # assets/video/<name>.mp4 + .jpg poster, newest first
+VIDEOS = ['site-05', 'site-01', 'site-02', 'site-03', 'site-04']  # assets/video/<name>.mp4 + .jpg poster, newest first
 
 def videos_section(root):
     v = ''.join(f'<video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="{root}assets/video/{n}.jpg"><source src="{root}assets/video/{n}.mp4" type="video/mp4"></video>' for n in VIDEOS)

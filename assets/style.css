@@ -147,6 +147,8 @@ h2.grp:first-child{margin-top:0}
 .vids{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
 @media(max-width:800px){.vids{grid-template-columns:repeat(2,1fr);gap:10px}}
 .vids video{width:100%;aspect-ratio:1/1;object-fit:cover;background:#111;display:block;pointer-events:none}
+.vids video:first-child{grid-column:span 2;grid-row:span 2}
+@media(max-width:800px){.vids video:first-child{grid-row:auto}}
 .cta .ig{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:14px}.cta .ig a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
 /* site now against planned finish */
