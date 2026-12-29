@@ -247,7 +247,12 @@ def services_page():
 <section class="dark"><div class="wrap sec row between"><h2>Not sure what you need?</h2><a class="btn light" href="{WA}">WhatsApp {WA_TXT}</a></div></section>'''
     return page('Services | Mohy Yasser Developments', 'Every service MY Developments offers: turnkey or separate-item finishing, design, electrical and KNX smart home, plumbing, insulation, AC, kitchens, dressing rooms, pools, aluminium and UPVC.', body, '../')
 
-def page(title, desc, body, root, dark_header=False):
+def share(p):
+    """Picture shown when a project link is sent: assets/img/share/<img>.jpg (1200x630) if it is there, else the cover."""
+    f = f"share/{p['img']}.jpg"
+    return f if os.path.exists(IMG + f) else imgs(p)[0] + '.jpg'
+
+def page(title, desc, body, root, dark_header=False, image='hero.jpg'):
     logo = 'logo-white.png' if dark_header else 'logo-dark.png'
     return f'''<!doctype html>
 <html lang="en">
@@ -258,7 +263,8 @@ def page(title, desc, body, root, dark_header=False):
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="https://mohyyasser.com/assets/img/hero.jpg">
+<meta property="og:image" content="https://mohyyasser.com/assets/img/{image}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{root}assets/img/logo-dark.png">
 <link rel="stylesheet" href="{root}assets/style.css">
 </head>
@@ -501,7 +507,7 @@ def project_page(i, p):
   <div><h2>{e(cta_en)}</h2><p class="ar">{e(cta_ar)}</p></div>
   <a class="btn light" href="{WA}">WhatsApp {WA_TXT}</a></div></section>
 <section class="wrap sec0 row between"><a href="{root}projects/"><b>← All projects</b></a><a href="{root}projects/{nxt['slug']}/"><b>Next: {e(nxt['name'])} →</b></a></section>'''
-    return page(f"{p['name']}, {p['place']} | Mohy Yasser Developments", f"{p['scope']} by MY Developments. {p['place']}.", body, root)
+    return page(f"{p['name']}, {p['place']} | Mohy Yasser Developments", f"{p['scope']} by MY Developments. {p['place']}.", body, root, image=share(p))
 
 def w(path, s):
     os.makedirs(os.path.dirname(path), exist_ok=True)
