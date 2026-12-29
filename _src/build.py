@@ -15,6 +15,20 @@ IMG = OUT + '/assets/img/'
 # album = [(NN, 'half', 'third' or 'wide', caption)] shows the gallery uncropped with captions, for drawings and wide renders. label replaces the category word.
 # text = (heading, [paragraphs]) adds the project story under the facts. facts = [(label, value)] adds extra facts. album_heading and note change the gallery title and add a line under it.
 PROJECTS = [
+  dict(slug='the-red-thread', img='redthread', cat='apartments', label='Apartment', name='The Red Thread', place='Economical apartment',
+       kind='Apartment', compound='', year='2026', scope='Concept design', cover='16/9',
+       facts=[('Area', 'About 108 m² net'), ('Bedrooms', '2, one as a study'), ('Planned materials', 'Paint, local ceramic, wood-look boards, local fabric')],
+       cta=('Working with a set budget?', 'ابعتلنا مسقط شقتك على واتساب.'),
+       ar='الخيط الأحمر. الاقتصادي مش لازم يبقى وحش. شقة متصممة عشان تتنفذ بخامات اقتصادية، واللي عامل شكلها اللون والفكرة. خط أحمر واحد ماشي على نفس الارتفاع في كل الغرف.',
+       text=('Economical does not have to look it.', [
+         'A home on a tight budget usually ends up white and beige, because those feel like the safe choice. The Red Thread starts from another place: colour.',
+         'One red line runs through the whole apartment, 1.10 metres above the floor. In the entrance it holds the bags. In the living room it closes the wall panels. In the bathroom it is where the tile stops and the paint begins.',
+         'Everything around it is meant for simple, local materials: plain ceramic laid in a pattern, painted timber trims, wood-look boards, and a headboard any good upholsterer can make.',
+         'What makes the rooms is where the colour goes, not what the material costs.']),
+       album_heading='One line, room by room',
+       note='Concept project, not built. 3D renders of our design.',
+       album=[('01', 'half', 'Living room'), ('02', 'half', 'Dining, open to the kitchen'), ('03', 'half', 'Kitchen'), ('04', 'half', 'Entrance'), ('05', 'wide', 'The whole apartment'),
+              ('06', 'half', 'Bedroom'), ('07', 'half', 'Behind the bed'), ('08', 'half', 'Bathroom'), ('09', 'half', 'Study and guest room')]),
   dict(slug='apartment-sheikh-zayed', img='zayed', cat='apartments', name='Apartment in travertine and walnut', place='Sheikh Zayed, Egypt',
        kind='Apartment', compound='Sheikh Zayed, Egypt', year='2026', scope='Interior design', cover='16/10',
        facts=[('Area', 'About 154 m² net'), ('Bedrooms', '2, with a master suite'), ('Materials', 'Travertine, walnut, smoked glass')],
