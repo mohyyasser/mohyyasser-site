@@ -141,6 +141,12 @@ h2.grp:first-child{margin-top:0}
 .sep .ar{margin:18px 0}
 .sep-img{flex:1 1 300px;max-width:420px;aspect-ratio:1;object-fit:cover}
 .items{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;direction:rtl;justify-content:flex-end}
+.dsn{background:#fff}
+.dsn h2{margin-top:10px}
+.dsn .ar{margin:18px 0}
+.items a{font-family:Tajawal,sans-serif;background:#fff;border:1px solid #ddd;border-radius:999px;padding:6px 14px;font-size:16px;color:#222;text-decoration:none}
+.items a:hover{border-color:#222}
+.items a.all{background:#222;color:#fff;border-color:#222}
 .items span{font-family:Tajawal,sans-serif;background:#fff;border:1px solid #ddd;border-radius:999px;padding:6px 14px;font-size:16px}
 .about-img{flex:1 1 340px;max-width:460px;aspect-ratio:4/5;background:#eeeef0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .about-img img{height:94%;width:auto;object-fit:contain}

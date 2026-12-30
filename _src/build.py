@@ -151,6 +151,7 @@ OPPS = [
   dict(ref='MY-04', name='مول تجاري بمدينة بنها', size='', price='', photo='opp-mall', concept=True, scope='التصميم والتجهيز'),
 ]
 SEPARATE_ITEMS = ['تأسيس الكهرباء', 'تأسيس السباكة', 'شفاطات وتهوية', 'العزل المائي والحراري', 'التدفئة', 'جبس بورد', 'دهانات', 'أرضيات', 'حمامات', 'إضاءة', 'Smart Home', 'تكييف', 'مطابخ', 'دريسنج', 'ألوميتال و UPVC']
+DESIGN_ITEMS = ['المطبخ', 'الدريسنج روم', 'أسقف الجبس بورد', 'بيوت النور والإضاءة المخفية', 'الحمامات', 'الريسبشن والمعيشة', 'غرف النوم', 'غرف الأطفال', 'تصميم الإضاءة', 'الواجهات', 'اللاندسكيب والحدائق', 'تعديل المخطط']
 VIDEOS = ['site-05', 'site-01', 'site-02', 'site-03', 'site-04']  # assets/video/<name>.mp4 + .jpg poster, newest first
 
 def videos_section(root):
@@ -217,6 +218,21 @@ def opps_line():
   <a class="gold" href="opportunities/">فرص استثمارية</a><p>أراضٍ ووحدات مختارة، مع دراسة مبدئية للتصميم والتكلفة.</p>
 </section>'''
 
+def design_band(root):
+    chips = ''.join(f'<a href="{wa("السلام عليكم، محتاج تصميم " + x)}">{e(x)}</a>' for x in DESIGN_ITEMS)
+    return f'''<section class="dsn">
+  <div class="wrap sec split center">
+    <div class="grow1">
+      <div class="mono">Design</div>
+      <h2>The whole unit, or one space.</h2>
+      <p class="ar">بنصمم الوحدة كاملة من المخطط لآخر تفصيلة، ومعاها صور 3D واقعية قبل التنفيذ. ولو محتاج تصميم جزء واحد بس، بنصممه لوحده كخدمة منفصلة: مطبخ، أو دريسنج روم، أو سقف جبس بورد، أو بيوت نور وإضاءة مخفية، أو أي مساحة تانية.</p>
+      <div class="items"><a class="all" href="{wa('السلام عليكم، محتاج تصميم الوحدة كاملة')}">تصميم الوحدة كاملة</a>{chips}</div>
+      <a class="btn darkb" href="{wa('السلام عليكم، محتاج تصميم')}">Ask about a design on WhatsApp</a>
+    </div>
+    <img src="{root}assets/img/svc/03-design.jpg" alt="Interior design and 3D" class="sep-img">
+  </div>
+</section>'''
+
 def separate_band(root):
     chips = ''.join(f'<span>{e(x)}</span>' for x in SEPARATE_ITEMS)
     return f'''<section class="sep">
@@ -242,6 +258,7 @@ def services_page():
   <h1>Services</h1>
   <p class="ar lead">كل البنود اللي بنعملها، من التصميم والمخطط لحد آخر قطعة فرش. دوس على أي خدمة وابعتلنا على واتساب.</p>
 </section>
+{design_band('../')}
 {separate_band('../')}
 <section class="wrap sec">{''.join(groups)}</section>
 <section class="dark"><div class="wrap sec row between"><h2>Not sure what you need?</h2><a class="btn light" href="{WA}">WhatsApp {WA_TXT}</a></div></section>'''
@@ -403,6 +420,7 @@ def home():
     <a class="btn light" href="services/" style="margin-top:28px">All {len(SERVICES)} services</a>
   </div>
 </section>
+{design_band('')}
 {separate_band('')}
 <section id="about" class="wrap sec split center">
   <div class="about-img"><img src="assets/img/mohy.webp" alt="Mohy Yasser, architect"></div>
