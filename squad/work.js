@@ -73,6 +73,7 @@ window.SQUAD_WORK = [
   {service:"production", brand:"AKTI by Zahra, directed by Mohy Yasser", title:"Northed at sunset", link:"assets/work/akti-sunset.jpg"},
   {service:"production", brand:"AKTI by Zahra, directed by Mohy Yasser", title:"Night karting", link:"assets/work/akti-karting.jpg", strip:5},
   {service:"production", title:"Showreel", client:"SQUAD Productions", link:"https://www.instagram.com/reel/DfULxiOtfm8/", thumb:"assets/work/ai-film.jpg", strip:0.5},
+  {service:"production", title:"Christmas reel", client:"Shot and edited by SQUAD", link:"https://www.instagram.com/reel/DhnhTBsA8-Y/", thumb:"assets/work/christmas-reel.jpg"},
   {service:"production", title:"TV series production", client:"YouSat Original Series", link:"https://www.instagram.com/p/CNNjoiKnHzw/", thumb:"assets/work/yousat-series.jpg", photos:true, strip:1.2},
   {service:"production", title:"Fashion film, edit and color", client:"Nesreen Tafesh x Elle Arabia", link:"https://www.instagram.com/p/CIfrZHXhaa2/", thumb:"assets/work/elle-arabia.jpg", strip:0.55},
   {service:"production", title:"Documentary", client:"AKTI by Zahra, Morshedy Group", link:"https://www.instagram.com/reel/DRkMabOjI1g/", thumb:"assets/work/akti-documentary.jpg"},
